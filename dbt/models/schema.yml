@@ -27,3 +27,44 @@ sources:
                                 './data/cpi-basic-item-aggregation.csv',
                                 header = true
                               )"
+
+
+models:
+  - name: stg_item_structure
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - category1_code
+              - category2_code
+              - category3_code
+              - category4_code
+              - category_name
+
+
+unit_tests:
+  - name: test_item_structure_hierarchy
+    description: Test category hierarchy and category code generation.
+    model: item_structure
+    given:
+      - input: ref('stg_item_structure')
+        rows:
+          - {row_id: 1, category1_code: "SA0", category2_code: null, category3_code: null, category4_code: null}
+          - {row_id: 2, category1_code: null, category2_code: "SA1", category3_code: null, category4_code: null}
+          - {row_id: 3, category1_code: null, category2_code: null, category3_code: "SA101", category4_code: null}
+          - {row_id: 4, category1_code: null, category2_code: null, category3_code: null, category4_code: "SA10101"}
+          - {row_id: 5, category1_code: null, category2_code: null, category3_code: null, category4_code: "SA10102"}
+          - {row_id: 6, category1_code: null, category2_code: "SA2", category3_code: null, category4_code: null}
+          - {row_id: 7, category1_code: null, category2_code: null, category3_code: "SA201", category4_code: null}
+          - {row_id: 8, category1_code: null, category2_code: null, category3_code: null, category4_code: "SA20101"}
+
+    expect:
+      rows:
+        - {category1_code: "SA0", category2_code: null, category3_code: null, category4_code: null, category_code: "SA0"}
+        - {category1_code: "SA0", category2_code: "SA1", category3_code: null, category4_code: null, category_code: "SA1"}
+        - {category1_code: "SA0", category2_code: "SA1", category3_code: "SA101", category4_code: null, category_code: "SA101"}
+        - {category1_code: "SA0", category2_code: "SA1", category3_code: "SA101", category4_code: "SA10101", category_code: "SA10101"}
+        - {category1_code: "SA0", category2_code: "SA1", category3_code: "SA101", category4_code: "SA10102", category_code: "SA10102"}
+        - {category1_code: "SA0", category2_code: "SA2", category3_code: null, category4_code: null, category_code: "SA2"}
+        - {category1_code: "SA0", category2_code: "SA2", category3_code: "SA201", category4_code: null, category_code: "SA201"}
+        - {category1_code: "SA0", category2_code: "SA2", category3_code: "SA201", category4_code: "SA20101", category_code: "SA20101"}
