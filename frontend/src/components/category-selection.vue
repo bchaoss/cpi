@@ -193,6 +193,20 @@ function selectOption(option: Option, index: number) {
   padding: 8px;
   border-right: 1px solid var(--color-border);
   overflow-wrap: anywhere;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.cascader-column:nth-child(n + 3) {
+  overflow-y: hidden;
+}
+
+.cascader:hover .cascader-column:nth-child(n + 3) {
+  overflow-y: auto;
+}
+
+.cascader-column::-webkit-scrollbar {
+  display: none;
 }
 
 .cascader-column:last-child {
