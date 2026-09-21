@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type {
   CategoryRow,
   SelectedCategory,
@@ -20,6 +20,28 @@ interface Option {
 }
 
 const selectedPath = ref<Option[]>([])
+
+watch(
+  () => props.categories.length,
+  () => {
+    if (selectedPath.value.length || !props.categories.length) return
+
+    const row = props.categories[0]
+
+    selectedPath.value = [{
+      code: row.category1_code,
+      name: row.category1_name,
+      level: 1,
+    }]
+
+    emit('select', {
+      code: row.category1_code,
+      name: row.category1_name,
+      level: 1,
+    })
+  },
+  { immediate: true },
+)
 
 const columns = computed(() => {
   const fields = [
@@ -58,11 +80,15 @@ const columns = computed(() => {
   })
 })
 
+const hasUserSelected = ref(false)
+
 const selectedName = computed(() => {
+  if (!hasUserSelected.value) return ''
   return selectedPath.value.map((item) => item.name).join(' / ')
 })
 
 function selectOption(option: Option, index: number) {
+  hasUserSelected.value = true
   const row = props.categories.find((row) => {
     const field = `category${index + 1}_code` as
       | 'category1_code'
