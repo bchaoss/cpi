@@ -122,6 +122,7 @@ function selectOption(option: Option, index: number) {
 
 .cascader {
   width: 100%;
+  position: relative;
 }
 
 .cascader-trigger {
@@ -140,12 +141,23 @@ function selectOption(option: Option, index: number) {
 .cascader-panel {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  min-height: 220px;
-  margin-top: 8px;
+  height: 165px;
+  margin-top: 4px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  transition: height 0.2s ease;
+}
+
+.cascader:hover .cascader-panel {
+  height: 405px;
+  z-index: 10;
 }
 
 .cascader-column {
