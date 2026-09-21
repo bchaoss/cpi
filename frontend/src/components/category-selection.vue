@@ -1,42 +1,109 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import type {
+  CategoryRow,
+  SelectedCategory,
+} from '../cpi-data'
+
+const props = defineProps<{
+  categories: CategoryRow[]
+}>()
+
+const emit = defineEmits<{
+  select: [category: SelectedCategory]
+}>()
+
+interface Option {
+  code: string
+  name: string
+  level: 1 | 2 | 3 | 4
+}
+
+const selectedPath = ref<Option[]>([])
+
+const columns = computed(() => {
+  const fields = [
+    { code: 'category1_code', name: 'category1_name' },
+    { code: 'category2_code', name: 'category2_name' },
+    { code: 'category3_code', name: 'category3_name' },
+    { code: 'category4_code', name: 'category4_name' },
+  ] as const
+
+  return fields.map((field, index) => {
+    const matchingRows = props.categories.filter((row) => {
+      return selectedPath.value
+        .slice(0, index)
+        .every((selected, parentIndex) => {
+          const parentField = fields[parentIndex]
+          return row[parentField.code] === selected.code
+        })
+    })
+
+    const options = new Map<string, Option>()
+
+    matchingRows.forEach((row) => {
+      const code = row[field.code]
+      const name = row[field.name]
+
+      if (code && name && !options.has(code)) {
+        options.set(code, {
+          code,
+          name,
+          level: (index + 1) as Option['level'],
+        })
+      }
+    })
+
+    return [...options.values()]
+  })
+})
+
+const selectedName = computed(() => {
+  return selectedPath.value.map((item) => item.name).join(' / ')
+})
+
+function selectOption(option: Option, index: number) {
+  selectedPath.value = [
+    ...selectedPath.value.slice(0, index),
+    option,
+  ]
+
+  emit('select', {
+    code: option.code,
+    name: option.name,
+    level: option.level,
+  })
+}
+</script>
+
 <template>
   <section class="category-selection">
     <h2>CPI Category</h2>
 
     <div class="cascader">
       <button class="cascader-trigger">
-        <span>Select a category</span>
+        <span>{{ selectedName || 'Select a category' }}</span>
         <span>▾</span>
       </button>
 
       <div class="cascader-panel">
-        <div class="cascader-column">
-          <div class="option active">
-            All Items <span>›</span>
+        <div
+          v-for="(options, index) in columns"
+          :key="index"
+          class="cascader-column"
+        >
+          <div
+            v-for="option in options"
+            :key="option.code"
+            class="option"
+            :class="{
+              active: selectedPath[index]?.code === option.code,
+            }"
+            @click="selectOption(option, index)"
+          >
+            {{ option.name }}
+            <span v-if="index < 3">›</span>
           </div>
-        </div>
-
-        <div class="cascader-column">
-          <div class="option active">
-            Food <span>›</span>
-          </div>
-          <div class="option">Housing</div>
-          <div class="option">Transportation</div>
-          <div class="option">Medical Care</div>
-        </div>
-
-        <div class="cascader-column">
-          <div class="option active">
-            Food at home <span>›</span>
-          </div>
-          <div class="option">Food away from home</div>
-          <div class="option">Cereals and bakery products</div>
-          <div class="option">Meats, poultry, fish, and eggs</div>
-          <div class="option">Fruits and vegetables</div>
-        </div>
-
-        <div class="cascader-column">
-          <div class="option">Fresh fruits</div>
-          <div class="option">Fresh vegetables</div>
         </div>
       </div>
     </div>

@@ -1,3 +1,153 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch, nextTick} from 'vue'
+import * as echarts from 'echarts'
+import type {
+  CPIRow,
+  SelectedCategory,
+} from '../cpi-data'
+
+const props = defineProps<{
+  cpiData: CPIRow[]
+  selectedCategory: SelectedCategory | null
+}>()
+
+const timeRange = ref('12')
+const displayMode = ref<'combined' | 'side-by-side'>('side-by-side')
+
+const combinedChart = ref<HTMLDivElement | null>(null)
+const cpiChart = ref<HTMLDivElement | null>(null)
+const businessChart = ref<HTMLDivElement | null>(null)
+
+let combinedInstance: echarts.ECharts | null = null
+let cpiInstance: echarts.ECharts | null = null
+let businessInstance: echarts.ECharts | null = null
+
+const filteredData = computed(() => {
+  if (!props.selectedCategory) return []
+
+  const codeField = `category${props.selectedCategory.level}_code` as
+    | 'category1_code'
+    | 'category2_code'
+    | 'category3_code'
+    | 'category4_code'
+
+  let rows = props.cpiData
+    .filter((row) => row[codeField] === props.selectedCategory?.code)
+    .sort((a, b) => a.month_date.localeCompare(b.month_date))
+
+  if (timeRange.value !== 'all') {
+    rows = rows.slice(-Number(timeRange.value))
+  }
+
+  return rows
+})
+
+const cpiChange = computed(() => {
+  const rows = filteredData.value
+  if (rows.length < 2) return null
+
+  const first = rows[0].cpi
+  const last = rows[rows.length - 1].cpi
+
+  if (first === 0) return null
+
+  return ((last / first) - 1) * 100
+})
+
+function drawCPIChart(instance: echarts.ECharts | null) {
+  if (!instance) return
+
+  const rows = filteredData.value
+
+  instance.setOption({
+    tooltip: {
+      trigger: 'axis',
+    },
+    grid: {
+      left: 55,
+      right: 25,
+      top: 25,
+      bottom: 45,
+    },
+    xAxis: {
+      type: 'category',
+      data: rows.map((row) => row.month_date),
+      boundaryGap: false,
+    },
+    yAxis: {
+      type: 'value',
+      scale: true,
+      name: 'CPI',
+    },
+    series: [
+      {
+        name: 'CPI',
+        type: 'line',
+        data: rows.map((row) => row.cpi),
+        showSymbol: false,
+        smooth: false,
+      },
+    ],
+  })
+}
+
+function disposeCharts() {
+  combinedInstance?.dispose()
+  cpiInstance?.dispose()
+  businessInstance?.dispose()
+
+  combinedInstance = null
+  cpiInstance = null
+  businessInstance = null
+}
+
+async function initCharts() {
+  await nextTick()
+  disposeCharts()
+
+  if (displayMode.value === 'combined' && combinedChart.value) {
+    combinedInstance = echarts.init(combinedChart.value)
+  }
+
+  if (displayMode.value === 'side-by-side') {
+    if (cpiChart.value) {
+      cpiInstance = echarts.init(cpiChart.value)
+      drawCPIChart(cpiInstance)
+    }
+
+    if (businessChart.value) {
+      businessInstance = echarts.init(businessChart.value)
+    }
+  }
+}
+
+function updateChart() {
+  if (displayMode.value === 'side-by-side') {
+    drawCPIChart(cpiInstance)
+  }
+}
+
+function handleResize() {
+  combinedInstance?.resize()
+  cpiInstance?.resize()
+  businessInstance?.resize()
+}
+
+watch(displayMode, initCharts)
+watch(filteredData, updateChart)
+
+onMounted(() => {
+  initCharts()
+  window.addEventListener('resize', handleResize)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', handleResize)
+  disposeCharts()
+})
+</script>
+
+
 <template>
   <section class="panel">
     <h2>Pricing Comparison</h2>
@@ -6,18 +156,28 @@
     <div class="filter-row">
       <div class="field">
         <label>Time range</label>
-        <select>
-          <option>Last 6 months</option>
-          <option>Last 12 months</option>
-          <option>All available data</option>
+        <select v-model="timeRange">
+          <option value="6">Last 6 months</option>
+          <option value="12">Last 12 months</option>
+          <option value="all">All available data</option>
         </select>
       </div>
 
       <div class="field">
         <label>Display mode</label>
         <div class="toggle">
-          <button class="active">Combined</button>
-          <button>Side by side</button>
+          <button
+            :class="{ active: displayMode === 'combined' }"
+            @click="displayMode = 'combined'"
+          >
+            Combined
+          </button>
+          <button
+            :class="{ active: displayMode === 'side-by-side' }"
+            @click="displayMode = 'side-by-side'"
+          >
+            Side by side
+          </button>
         </div>
       </div>
     </div>
@@ -28,25 +188,52 @@
         <span>Index (First period = 100)</span>
       </div>
 
-      <div class="chart-placeholder">
-        <div class="chart-area">
-          <div class="chart-label">[ CPI Benchmark Line + Your Price Line ]</div>
+      <div class="chart-container">
+        <!-- <div class="chart-area"> -->
+          <!-- Combined: one chart with two series -->
+          <div
+            v-if="displayMode === 'combined'"
+            ref="combinedChart"
+            class="combined-chart"
+          ></div>
+
+          <!-- Side by side: two independent charts -->
+          <div
+            v-else
+            class="chart-grid"
+          >
+            <div class="chart-panel">
+              <div class="chart-subheader">
+                <strong>CPI Benchmark</strong>
+              </div>
+              <div ref="cpiChart" class="cpi-chart"></div>
+            </div>
+
+            <div class="chart-panel">
+              <div class="chart-subheader">
+                <strong>Business Price</strong>
+              </div>
+              <div ref="businessChart" class="business-chart"></div>
+            </div>
+          </div>
         </div>
-      </div>
+      <!-- </div> -->
     </div>
 
     <div class="kpi-row">
       <div class="kpi-box">
         <span>Our Price Change</span>
-        <strong>+18.5%</strong>
+        <strong>+xx.x%</strong>
       </div>
       <div class="kpi-box">
         <span>CPI Change</span>
-        <strong>+12.3%</strong>
+        <strong>
+          {{ cpiChange === null ? '—' : `${cpiChange.toFixed(1)}%` }}
+        </strong>
       </div>
       <div class="kpi-box">
         <span>Difference</span>
-        <strong>+6.2 pp</strong>
+        <strong>+x.x pp</strong>
       </div>
     </div>
   </section>
@@ -153,10 +340,31 @@
   font-size: 12px;
 }
 
-.chart-placeholder {
+.chart-container {
   display: flex;
+  width: 100%;
   height: 320px;
   gap: 12px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
+  gap: 12px;
+}
+
+.chart-panel {
+  min-width: 0;
+  height: 100%;
+}
+
+.cpi-chart,
+.business-chart,
+.combined-chart {
+  width: 100%;
+  height: 280px;
 }
 
 .kpi-row {
@@ -204,6 +412,10 @@
 
   .chart-box {
     padding: 16px;
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
   }
 
   .kpi-box {

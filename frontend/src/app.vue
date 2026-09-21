@@ -1,7 +1,32 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import CategorySelection from './components/category-selection.vue'
 import PriceUpload from './components/price-upload.vue'
 import PricingComparison from './components/pricing-comparison.vue'
+import {
+  loadCPIData,
+  type CategoryRow,
+  type CPIRow,
+  type SelectedCategory,
+} from './cpi-data.ts'
+
+const categories = ref<CategoryRow[]>([])
+const cpiData = ref<CPIRow[]>([])
+const selectedCategory = ref<SelectedCategory | null>(null)
+const loading = ref(true)
+const error = ref('')
+
+onMounted(async () => {
+  try {
+    const data = await loadCPIData()
+    categories.value = data.categories
+    cpiData.value = data.cpi
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : 'Failed to load CPI data.'
+  } finally {
+    loading.value = false
+  }
+})
 </script>
 
 <template>
@@ -12,11 +37,21 @@ import PricingComparison from './components/pricing-comparison.vue'
     </header>
 
     <div class="input-grid">
-      <CategorySelection />
+      <CategorySelection
+        :categories="categories"
+        @select="selectedCategory = $event"
+      />
       <PriceUpload />
     </div>
 
-    <PricingComparison />
+    <p v-if="loading">Loading CPI data...</p>
+    <p v-else-if="error" class="error">{{ error }}</p>
+
+    <PricingComparison
+      v-else
+      :cpi-data="cpiData"
+      :selected-category="selectedCategory"
+    />
   </main>
 </template>
 
