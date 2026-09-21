@@ -63,10 +63,39 @@ const selectedName = computed(() => {
 })
 
 function selectOption(option: Option, index: number) {
-  selectedPath.value = [
-    ...selectedPath.value.slice(0, index),
-    option,
-  ]
+  const row = props.categories.find((row) => {
+    const field = `category${index + 1}_code` as
+      | 'category1_code'
+      | 'category2_code'
+      | 'category3_code'
+      | 'category4_code'
+
+    return row[field] === option.code
+  })
+
+  if (!row) return
+
+  const fields = [
+    { code: 'category1_code', name: 'category1_name' },
+    { code: 'category2_code', name: 'category2_name' },
+    { code: 'category3_code', name: 'category3_name' },
+    { code: 'category4_code', name: 'category4_name' },
+  ] as const
+
+  selectedPath.value = fields
+    .slice(0, index + 1)
+    .flatMap((field, i) => {
+      const code = row[field.code]
+      const name = row[field.name]
+
+      if (!code || !name) return []
+
+      return [{
+        code,
+        name,
+        level: (i + 1) as Option['level'],
+      }]
+    })
 
   emit('select', {
     code: option.code,
