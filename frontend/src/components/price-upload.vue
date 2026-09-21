@@ -16,15 +16,13 @@
   width: 100%;
 }
 
-h2 {
+.price-upload h2 {
   font-size: 18px;
   margin: 0 0 16px;
 }
 
 .upload-box {
   min-height: 220px;
-  border: 2px dashed #ccc;
-  border-radius: 5px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,12 +30,14 @@ h2 {
   gap: 10px;
   padding: 24px;
   text-align: center;
-  background: white;
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 .upload-icon {
   font-size: 28px;
-  color: #888;
+  color: var(--color-text-secondary);
 }
 
 .upload-box p {
@@ -46,15 +46,16 @@ h2 {
 }
 
 .upload-box span {
-  color: #888;
+  color: var(--color-text-secondary);
   font-size: 12px;
 }
 
-button {
+.price-upload button {
   padding: 8px 18px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
   cursor: pointer;
 }
 </style>

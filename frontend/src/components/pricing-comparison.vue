@@ -29,27 +29,8 @@
       </div>
 
       <div class="chart-placeholder">
-        <div class="chart-y-axis">
-          <span>125</span>
-          <span>115</span>
-          <span>105</span>
-          <span>95</span>
-        </div>
         <div class="chart-area">
-          <div class="chart-grid">
-            <span>125</span>
-            <span>115</span>
-            <span>105</span>
-            <span>95</span>
-          </div>
           <div class="chart-label">[ CPI Benchmark Line + Your Price Line ]</div>
-          <div class="chart-x-axis">
-            <span>2021</span>
-            <span>2022</span>
-            <span>2023</span>
-            <span>2024</span>
-            <span>2025</span>
-          </div>
         </div>
       </div>
     </div>
@@ -70,3 +51,182 @@
     </div>
   </section>
 </template>
+
+
+<style scoped>
+.panel {
+  width: 100%;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.panel > p {
+  margin: 0 0 0px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.field select {
+  min-width: 205px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.toggle {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.toggle button {
+  min-width: 112px;
+  padding: 10px 16px;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.toggle button + button {
+  border-left: 1px solid var(--color-border);
+}
+
+.toggle button.active {
+  background: #e8eef1;
+  color: var(--color-text);
+}
+
+.chart-box {
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-header strong {
+  font-size: 16px;
+}
+
+.chart-header span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.chart-placeholder {
+  display: flex;
+  height: 320px;
+  gap: 12px;
+}
+
+.kpi-row {
+  display: flex;
+  margin-top: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kpi-box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.kpi-box:first-child {
+  padding-left: 0;
+}
+
+.kpi-box + .kpi-box {
+  border-left: 1px solid var(--color-border);
+}
+
+.kpi-box span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.kpi-box strong {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .filter-row {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .chart-box {
+    padding: 16px;
+  }
+
+  .kpi-box {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-header {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kpi-box {
+    padding: 0 8px;
+  }
+
+  .kpi-box span {
+    font-size: 11px;
+  }
+
+  .kpi-box strong {
+    font-size: 15px;
+  }
+}
+</style>

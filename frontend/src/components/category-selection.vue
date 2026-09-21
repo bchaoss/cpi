@@ -48,7 +48,7 @@
   width: 100%;
 }
 
-h2 {
+.category-selection h2 {
   font-size: 18px;
   margin: 0 0 16px;
 }
@@ -62,10 +62,10 @@ h2 {
   display: flex;
   justify-content: space-between;
   padding: 12px 14px;
-  background: white;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  color: #777;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
   font-size: 14px;
   cursor: pointer;
 }
@@ -73,17 +73,17 @@ h2 {
 .cascader-panel {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  margin-top: 8px;
-  background: white;
-  overflow: hidden;
   min-height: 220px;
+  margin-top: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
 .cascader-column {
   padding: 8px;
-  border-right: 1px solid #eee;
+  border-right: 1px solid var(--color-border);
   overflow-wrap: anywhere;
 }
 
@@ -100,12 +100,9 @@ h2 {
   cursor: pointer;
 }
 
-.option.active {
-  background: #f0f0f0;
-  color: #333;
-}
-
+.option.active,
 .option:hover {
-  background: #f5f5f5;
+  background: #f0f3f4;
+  color: var(--color-text);
 }
 </style>

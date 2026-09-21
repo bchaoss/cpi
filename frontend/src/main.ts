@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
 import App from './app.vue'
-import './styles/main.css';
+import './style.css';
 
 createApp(App).mount('#app')
