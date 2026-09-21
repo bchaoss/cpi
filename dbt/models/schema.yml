@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: local_bls_files
+    tables:
+      - name: raw_cpi_data
+        config:
+          external_location: "read_csv(
+                                './data/cu.data.0.Current',
+                                delim = '\t',
+                                header = true,
+                                auto_detect = true
+                              )"
+
+      - name: raw_aspect
+        config:
+          external_location: "read_csv(
+                                './data/cu.aspect',
+                                delim = '\t',
+                                header = true,
+                                auto_detect = true
+                              )"
+
+      - name: raw_item_structure
+        config:
+          external_location: "read_csv(
+                                './data/cpi-basic-item-aggregation.csv',
+                                header = true
+                              )"
