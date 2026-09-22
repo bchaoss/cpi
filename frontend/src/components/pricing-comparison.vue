@@ -25,40 +25,39 @@ let combinedInstance: echarts.ECharts | null = null
 let cpiInstance: echarts.ECharts | null = null
 let priceInstance: echarts.ECharts | null = null
 
-const filteredCPIData = computed(() => {
+const sortedCategoryCPIRows = computed(() => {
   if (!props.selectedCategory) return []
-
-  let rows = props.cpiData
+  return props.cpiData
     .filter((row) => row.category_code === props.selectedCategory?.code)
     .sort((a, b) => a.month_date.localeCompare(b.month_date))
+})
 
-  if (timeRange.value !== 'all') {
-    rows = rows.slice(-Number(timeRange.value))
-  }
+const filteredCPIData = computed(() => {
+  const rows = sortedCategoryCPIRows.value
+  return timeRange.value === 'all' ? rows : rows.slice(-Number(timeRange.value))
+})
 
-  return rows
+const sortedPriceRows = computed(() => {
+  if (!props.priceData?.data) return []
+  return [...props.priceData.data].sort((a, b) => a.date.localeCompare(b.date))
 })
 
 const filteredPriceData = computed(() => {
   if (!props.priceData) return []
 
-  const rows = [...props.priceData.data]
-    .sort((a, b) => a.date.localeCompare(b.date))
-
+  const rows = sortedPriceRows.value
   const filtered = timeRange.value === 'all'
     ? rows
     : rows.slice(-Number(timeRange.value))
 
   return props.priceData.seriesNames.map((name) => {
-    const basePrice = filtered[0]?.[name] as number
-
+    const basePrice = Number(filtered[0]?.[name])
+    const scale = basePrice > 0 ? 100 / basePrice : 0
     return {
       name,
       prices: filtered.map((row) => ({
         date: row.date,
-        index: basePrice > 0
-          ? Number((((row[name] as number) / basePrice) * 100).toFixed(2))
-          : null,
+        index: basePrice > 0 ? Number((Number(row[name]) * scale).toFixed(2)) : null,
       })),
     }
   })
