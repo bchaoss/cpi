@@ -140,6 +140,11 @@ function drawPriceChart(instance: echarts.ECharts | null) {
 
   const seriesList = filteredPriceData.value
 
+  if (!seriesList.length || !seriesList.some(series => series.prices.length)) {
+    instance.clear()
+    return
+  }
+    
   instance.setOption(
     {
       ...createBaseChartOption(
