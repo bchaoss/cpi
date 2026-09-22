@@ -34,10 +34,30 @@ const sortedCategoryCPIRows = computed(() => {
 
 const filteredCPIData = computed(() => {
   const rows = sortedCategoryCPIRows.value
-  const filtered = timeRange.value === 'all'
-    ? rows
-    : rows.slice(-Number(timeRange.value))
-  
+  let filtered = rows
+
+  if (props.priceData) {
+    const priceRows = filteredPriceData.value.flatMap((series) => series.prices)
+    if (!priceRows.length) return []
+
+    const firstDate = priceRows.reduce(
+      (min, row) => row.date < min ? row.date : min,
+      priceRows[0].date,
+    )
+    const lastDate = priceRows.reduce(
+      (max, row) => row.date > max ? row.date : max,
+      priceRows[0].date,
+    )
+
+    filtered = rows.filter(
+      (row) => row.month_date >= firstDate && row.month_date <= lastDate,
+    )
+  } else {
+    filtered = timeRange.value === 'all'
+      ? rows
+      : rows.slice(-Number(timeRange.value))
+  }
+
   const baseCPI = filtered[0]?.cpi
   const scale = baseCPI > 0 ? 100 / baseCPI : 0
 
@@ -144,7 +164,7 @@ function drawPriceChart(instance: echarts.ECharts | null) {
     instance.clear()
     return
   }
-    
+
   instance.setOption(
     {
       ...createBaseChartOption(
