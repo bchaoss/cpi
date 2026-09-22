@@ -6,6 +6,9 @@ import type {
   SelectedCategory,
 } from '../cpi-data'
 
+// TODO: replace with real input price data
+import { mockPrice } from '../mock-price'
+
 const props = defineProps<{
   cpiData: CPIRow[]
   selectedCategory: SelectedCategory | null
@@ -16,13 +19,13 @@ const displayMode = ref<'combined' | 'side-by-side'>('side-by-side')
 
 const combinedChart = ref<HTMLDivElement | null>(null)
 const cpiChart = ref<HTMLDivElement | null>(null)
-const businessChart = ref<HTMLDivElement | null>(null)
+const priceChart = ref<HTMLDivElement | null>(null)
 
 let combinedInstance: echarts.ECharts | null = null
 let cpiInstance: echarts.ECharts | null = null
-let businessInstance: echarts.ECharts | null = null
+let priceInstance: echarts.ECharts | null = null
 
-const filteredData = computed(() => {
+const filteredCPIData = computed(() => {
   if (!props.selectedCategory) return []
 
   let rows = props.cpiData
@@ -36,8 +39,31 @@ const filteredData = computed(() => {
   return rows
 })
 
+const filteredPriceData = computed(() => {
+  return mockPrice.products.map((product) => {
+    const prices = [...product.prices]
+      .sort((a, b) => a.date.localeCompare(b.date))
+
+    const filtered = timeRange.value === 'all'
+      ? prices
+      : prices.slice(-Number(timeRange.value))
+
+    const basePrice = filtered[0]?.price
+
+    return {
+      name: product.name,
+      prices: filtered.map((row) => ({
+        date: row.date,
+        index: basePrice > 0
+          ? Number(((row.price / basePrice) * 100).toFixed(2))
+          : null,
+      })),
+    }
+  })
+})
+
 const cpiChange = computed(() => {
-  const rows = filteredData.value
+  const rows = filteredCPIData.value
   if (rows.length < 2) return null
 
   const first = rows[0].cpi
@@ -51,7 +77,7 @@ const cpiChange = computed(() => {
 function drawCPIChart(instance: echarts.ECharts | null) {
   if (!instance) return
 
-  const rows = filteredData.value
+  const rows = filteredCPIData.value
 
   instance.setOption({
     tooltip: {
@@ -85,14 +111,53 @@ function drawCPIChart(instance: echarts.ECharts | null) {
   })
 }
 
+function drawPriceChart(instance: echarts.ECharts | null) {
+  if (!instance) return
+
+  const products = filteredPriceData.value
+  const dates = products[0]?.prices.map((row) => row.date) ?? []
+
+  instance.setOption({
+    tooltip: {
+      trigger: 'axis',
+    },
+    legend: {
+      bottom: 0,
+    },
+    grid: {
+      left: 55,
+      right: 25,
+      top: 25,
+      bottom: 65,
+    },
+    xAxis: {
+      type: 'category',
+      data: dates,
+      boundaryGap: false,
+    },
+    yAxis: {
+      type: 'value',
+      scale: true,
+      name: 'Price',
+    },
+    series: products.map((product) => ({
+      name: product.name,
+      type: 'line',
+      data: product.prices.map((row) => row.index),
+      showSymbol: false,
+      smooth: false,
+    })),
+  })
+}
+
 function disposeCharts() {
   combinedInstance?.dispose()
   cpiInstance?.dispose()
-  businessInstance?.dispose()
+  priceInstance?.dispose()
 
   combinedInstance = null
   cpiInstance = null
-  businessInstance = null
+  priceInstance = null
 }
 
 async function initCharts() {
@@ -109,8 +174,9 @@ async function initCharts() {
       drawCPIChart(cpiInstance)
     }
 
-    if (businessChart.value) {
-      businessInstance = echarts.init(businessChart.value)
+    if (priceChart.value) {
+      priceInstance = echarts.init(priceChart.value)
+      drawPriceChart(priceInstance)
     }
   }
 }
@@ -118,17 +184,18 @@ async function initCharts() {
 function updateChart() {
   if (displayMode.value === 'side-by-side') {
     drawCPIChart(cpiInstance)
+    drawPriceChart(priceInstance)
   }
 }
 
 function handleResize() {
   combinedInstance?.resize()
   cpiInstance?.resize()
-  businessInstance?.resize()
+  priceInstance?.resize()
 }
 
 watch(displayMode, initCharts)
-watch(filteredData, updateChart)
+watch(filteredCPIData, updateChart)
 
 onMounted(() => {
   initCharts()
@@ -205,9 +272,9 @@ onBeforeUnmount(() => {
 
             <div class="chart-panel">
               <div class="chart-subheader">
-                <strong>Business Price</strong>
+                <strong>Price</strong>
               </div>
-              <div ref="businessChart" class="business-chart"></div>
+              <div ref="priceChart" class="price-chart"></div>
             </div>
           </div>
         </div>
@@ -355,7 +422,7 @@ onBeforeUnmount(() => {
 }
 
 .cpi-chart,
-.business-chart,
+.price-chart,
 .combined-chart {
   width: 100%;
   height: 280px;
