@@ -107,7 +107,6 @@
 import { computed, ref } from 'vue'
 import { parsePriceFile } from '../data/price'
 import type { PriceParseResult, PriceRowError } from '../data/price'
-import Papa from 'papaparse'
 
 const emit = defineEmits<{
   'data-parsed': [result: PriceParseResult]
