@@ -107,7 +107,8 @@ const cpiChange = computed(() => {
 })
 
 function createBaseChartOption(
-  xAxisData: string[]
+  minDate: string,
+  maxDate: string,
 ): echarts.EChartsOption {
   return {
     tooltip: {
@@ -120,14 +121,35 @@ function createBaseChartOption(
       bottom: 35,
     },
     xAxis: {
-      type: 'category',
-      data: xAxisData,
-      boundaryGap: false,
+      type: 'time',
+      min: minDate,
+      max: maxDate,
     },
     yAxis: {
       type: 'value',
       scale: true,
     },
+  }
+}
+
+function getChartDateRange() {
+  const seriesList = filteredPriceData.value
+  const priceDates = seriesList.flatMap(series =>
+    series.prices.map(row => row.date)
+  )
+
+  if (priceDates.length) {
+    priceDates.sort()
+    return {
+      minDate: priceDates[0],
+      maxDate: priceDates[priceDates.length - 1],
+    }
+  }
+
+  const rows = filteredCPIData.value
+  return {
+    minDate: rows[0]?.month_date,
+    maxDate: rows[rows.length - 1]?.month_date,
   }
 }
 
@@ -139,13 +161,17 @@ function drawCPIChart(instance: echarts.ECharts | null) {
   instance.setOption(
     {
       ...createBaseChartOption(
-        rows.map((row) => row.month_date)
+        getChartDateRange().minDate,
+        getChartDateRange().maxDate
       ),
       series: [
         {
           name: 'CPI',
           type: 'line',
-          data: rows.map((row) => row.cpi),
+          data: rows.map((row) => [
+            row.month_date,
+            row.cpi,
+          ]),
           showSymbol: false,
           smooth: false,
         },
@@ -168,7 +194,8 @@ function drawPriceChart(instance: echarts.ECharts | null) {
   instance.setOption(
     {
       ...createBaseChartOption(
-        seriesList[0]?.prices.map((row) => row.date) ?? []
+        getChartDateRange().minDate,
+        getChartDateRange().maxDate
       ),
       legend: {
         top: 5,
@@ -177,7 +204,10 @@ function drawPriceChart(instance: echarts.ECharts | null) {
       series: seriesList.map((series) => ({
         name: series.name,
         type: 'line',
-        data: series.prices.map((row) => row.index),
+        data: series.prices.map((row) => [
+          row.date,
+          row.index,
+        ]),
         showSymbol: false,
         smooth: false,
       })),
