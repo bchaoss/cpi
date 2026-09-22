@@ -438,44 +438,42 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="chart-container">
-        <!-- <div class="chart-area"> -->
-          <!-- Combined: one chart with two series -->
-          <div
-            v-if="displayMode === 'combined'"
-            class="combined-chart-panel"
-          >
-            <div class="chart-subheader combined-chart-title">
-              <strong>Price vs. CPI Benchmark</strong>
+        <!-- Combined: one chart with two series -->
+        <div
+          v-if="displayMode === 'combined'"
+          class="combined-chart-panel"
+        >
+          <div class="chart-subheader combined-chart-title">
+            <strong>Price vs. CPI Benchmark</strong>
+          </div>
+          <div ref="combinedChart" class="combined-chart"></div>
+        </div>
+
+        <!-- Side by side: two independent charts -->
+        <div
+          v-else
+          class="chart-grid"
+        >
+          <div class="chart-panel">
+            <div class="chart-subheader">
+              <strong>CPI Benchmark</strong>
             </div>
-            <div ref="combinedChart" class="combined-chart"></div>
+            <div ref="cpiChart" class="cpi-chart"></div>
           </div>
 
-          <!-- Side by side: two independent charts -->
-          <div
-            v-else
-            class="chart-grid"
-          >
-            <div class="chart-panel">
-              <div class="chart-subheader">
-                <strong>CPI Benchmark</strong>
-              </div>
-              <div ref="cpiChart" class="cpi-chart"></div>
+          <div class="chart-panel">
+            <div class="chart-subheader">
+              <strong>Price</strong>
             </div>
-
-            <div class="chart-panel">
-              <div class="chart-subheader">
-                <strong>Price</strong>
-              </div>
-              <div class="price-chart-container">
-                <div ref="priceChart" class="price-chart"></div>
-                <p v-if="!priceData?.data.length" class="empty-state">
-                  Upload price data to view your price trends.
-                </p>
-              </div>
+            <div class="price-chart-container">
+              <div ref="priceChart" class="price-chart"></div>
+              <p v-if="!priceData?.data.length" class="empty-state">
+                Upload price data to view your price trends.
+              </p>
             </div>
           </div>
         </div>
-      <!-- </div> -->
+      </div>
     </div>
 
     <div class="kpi-row">
