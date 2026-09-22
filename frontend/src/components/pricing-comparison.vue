@@ -34,7 +34,17 @@ const sortedCategoryCPIRows = computed(() => {
 
 const filteredCPIData = computed(() => {
   const rows = sortedCategoryCPIRows.value
-  return timeRange.value === 'all' ? rows : rows.slice(-Number(timeRange.value))
+  const filtered = timeRange.value === 'all'
+    ? rows
+    : rows.slice(-Number(timeRange.value))
+  
+  const baseCPI = filtered[0]?.cpi
+  const scale = baseCPI > 0 ? 100 / baseCPI : 0
+
+  return filtered.map((row) => ({
+    ...row,
+    cpi: baseCPI > 0 ? Number((row.cpi * scale).toFixed(2)) : null,
+  }))
 })
 
 const sortedPriceRows = computed(() => {
@@ -72,6 +82,7 @@ const cpiChange = computed(() => {
 
   if (first === 0) return null
 
+  if (first === null || last === null || first === 0) return null
   return ((last / first) - 1) * 100
 })
 
