@@ -22,6 +22,9 @@ sources:
                               )"
 
       - name: raw_item_structure
+        description: >
+          CPI item aggregation tree downloaded from https://www.bls.gov/cpi/additional-resources/cpi-item-aggregation.htm,
+          manually converted from xlsx to csv for ingestion.
         config:
           external_location: "read_csv(
                                 './data/cpi-basic-item-aggregation.csv',
@@ -30,6 +33,19 @@ sources:
 
 
 models:
+  - name: stg_cpi_data
+    description: >
+      Staging model for monthly CPI-U (CU) data of U.S. city average (0000), not seasonally adjusted (U), regular monthly publication (R),
+      according to https://www.bls.gov/cpi/factsheets/cpi-series-ids.htm.
+      Filters:
+        - Excludes footnoted records, especially 'X' for missing data from the 2025 funding lapse.
+        - Monthly periods (M01~M12), excluding annual averages (M13).
+
+  - name: stg_relative_importance
+    description: >
+      Staging model for monthly CPI-U Relative Importance data (aspect type 'I', according to https://www.bls.gov/cpi/factsheets/using-cpi-metadata-aspect-files.htm). 
+      Applies the same filters as `stg_cpi_data`.
+
   - name: stg_item_structure
     data_tests:
       - dbt_utils.unique_combination_of_columns:
