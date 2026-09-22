@@ -387,7 +387,7 @@ function handleDragLeave(event: DragEvent) {
   margin: 0;
   color: var(--color-danger, #c44);
   font-size: 12px;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .error-message:has(.details-button) {
