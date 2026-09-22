@@ -75,96 +75,79 @@ const cpiChange = computed(() => {
   return ((last / first) - 1) * 100
 })
 
+function createBaseChartOption(
+  xAxisData: string[]
+): echarts.EChartsOption {
+  return {
+    tooltip: {
+      trigger: 'axis',
+    },
+    grid: {
+      left: 55,
+      right: 25,
+      top: 45,
+      bottom: 35,
+    },
+    xAxis: {
+      type: 'category',
+      data: xAxisData,
+      boundaryGap: false,
+    },
+    yAxis: {
+      type: 'value',
+      scale: true,
+    },
+  }
+}
+
 function drawCPIChart(instance: echarts.ECharts | null) {
   if (!instance) return
 
   const rows = filteredCPIData.value
 
-  instance.setOption({
-    tooltip: {
-      trigger: 'axis',
+  instance.setOption(
+    {
+      ...createBaseChartOption(
+        rows.map((row) => row.month_date)
+      ),
+      series: [
+        {
+          name: 'CPI',
+          type: 'line',
+          data: rows.map((row) => row.cpi),
+          showSymbol: false,
+          smooth: false,
+        },
+      ],
     },
-    grid: {
-      left: 55,
-      right: 25,
-      top: 25,
-      bottom: 45,
-    },
-    xAxis: {
-      type: 'category',
-      data: rows.map((row) => row.month_date),
-      boundaryGap: false,
-    },
-    yAxis: {
-      type: 'value',
-      scale: true,
-      name: 'CPI',
-    },
-    series: [
-      {
-        name: 'CPI',
-        type: 'line',
-        data: rows.map((row) => row.cpi),
-        showSymbol: false,
-        smooth: false,
-      },
-    ],
-  })
+    true,
+  )
 }
 
 function drawPriceChart(instance: echarts.ECharts | null) {
   if (!instance) return
 
-  const priceSeries = filteredPriceData.value
-  if (!priceSeries.length || !priceSeries.some(series => series.prices.length)) {
-    instance.clear()
-    return
-  }
+  const seriesList = filteredPriceData.value
 
-  const dates = [
-    ...new Set(
-      priceSeries.flatMap((series) =>
-        series.prices.map((row) => row.date),
+  instance.setOption(
+    {
+      ...createBaseChartOption(
+        seriesList[0]?.prices.map((row) => row.date) ?? []
       ),
-    ),
-  ].sort()
-
-  instance.setOption({
-    tooltip: {
-      trigger: 'axis',
-    },
-    legend: {
-      bottom: 0,
-    },
-    grid: {
-      left: 55,
-      right: 25,
-      top: 25,
-      bottom: 65,
-    },
-    xAxis: {
-      type: 'category',
-      data: dates,
-      boundaryGap: false,
-    },
-    yAxis: {
-      type: 'value',
-      scale: true,
-      name: 'Price',
-    },
-    series: priceSeries.map((series) => {
-      const priceMap = new Map(
-        series.prices.map((row) => [row.date, row.index]),
-      )
-      return {
+      legend: {
+        top: 5,
+        type: 'scroll',
+      },
+      series: seriesList.map((series) => ({
         name: series.name,
         type: 'line',
-        data: dates.map((date) => priceMap.get(date) ?? null),
+        data: series.prices.map((row) => row.index),
         showSymbol: false,
         smooth: false,
-      }
-    }),
-  }, true)
+      })),
+    },
+    true,
+  )
 }
 
 function disposeCharts() {
