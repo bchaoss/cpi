@@ -6,12 +6,12 @@ import type {
   SelectedCategory,
 } from '../cpi-data'
 
-// TODO: replace with real input price data
-import { mockPrice } from '../mock-price'
+import type { PriceParseResult } from '../data/price'
 
 const props = defineProps<{
   cpiData: CPIRow[]
   selectedCategory: SelectedCategory | null
+  priceData: PriceParseResult | null
 }>()
 
 const timeRange = ref('12')
@@ -40,22 +40,24 @@ const filteredCPIData = computed(() => {
 })
 
 const filteredPriceData = computed(() => {
-  return mockPrice.products.map((product) => {
-    const prices = [...product.prices]
-      .sort((a, b) => a.date.localeCompare(b.date))
+  if (!props.priceData) return []
 
-    const filtered = timeRange.value === 'all'
-      ? prices
-      : prices.slice(-Number(timeRange.value))
+  const rows = [...props.priceData.data]
+    .sort((a, b) => a.date.localeCompare(b.date))
 
-    const basePrice = filtered[0]?.price
+  const filtered = timeRange.value === 'all'
+    ? rows
+    : rows.slice(-Number(timeRange.value))
+
+  return props.priceData.seriesNames.map((name) => {
+    const basePrice = filtered[0]?.[name] as number
 
     return {
-      name: product.name,
+      name,
       prices: filtered.map((row) => ({
         date: row.date,
         index: basePrice > 0
-          ? Number(((row.price / basePrice) * 100).toFixed(2))
+          ? Number((((row[name] as number) / basePrice) * 100).toFixed(2))
           : null,
       })),
     }
@@ -114,8 +116,19 @@ function drawCPIChart(instance: echarts.ECharts | null) {
 function drawPriceChart(instance: echarts.ECharts | null) {
   if (!instance) return
 
-  const products = filteredPriceData.value
-  const dates = products[0]?.prices.map((row) => row.date) ?? []
+  const priceSeries = filteredPriceData.value
+  if (!priceSeries.length || !priceSeries.some(series => series.prices.length)) {
+    instance.clear()
+    return
+  }
+
+  const dates = [
+    ...new Set(
+      priceSeries.flatMap((series) =>
+        series.prices.map((row) => row.date),
+      ),
+    ),
+  ].sort()
 
   instance.setOption({
     tooltip: {
@@ -140,14 +153,19 @@ function drawPriceChart(instance: echarts.ECharts | null) {
       scale: true,
       name: 'Price',
     },
-    series: products.map((product) => ({
-      name: product.name,
-      type: 'line',
-      data: product.prices.map((row) => row.index),
-      showSymbol: false,
-      smooth: false,
-    })),
-  })
+    series: priceSeries.map((series) => {
+      const priceMap = new Map(
+        series.prices.map((row) => [row.date, row.index]),
+      )
+      return {
+        name: series.name,
+        type: 'line',
+        data: dates.map((date) => priceMap.get(date) ?? null),
+        showSymbol: false,
+        smooth: false,
+      }
+    }),
+  }, true)
 }
 
 function disposeCharts() {
@@ -195,7 +213,7 @@ function handleResize() {
 }
 
 watch(displayMode, initCharts)
-watch(filteredCPIData, updateChart)
+watch([filteredCPIData, filteredPriceData], updateChart)
 
 onMounted(() => {
   initCharts()
@@ -274,7 +292,12 @@ onBeforeUnmount(() => {
               <div class="chart-subheader">
                 <strong>Price</strong>
               </div>
-              <div ref="priceChart" class="price-chart"></div>
+              <div class="price-chart-container">
+                <div ref="priceChart" class="price-chart"></div>
+                <p v-if="!priceData?.data.length" class="empty-state">
+                  Upload price data to view your price trends.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -426,6 +449,20 @@ onBeforeUnmount(() => {
 .combined-chart {
   width: 100%;
   height: 280px;
+}
+
+.price-chart-container {
+  position: relative;
+}
+
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  text-align: center;
 }
 
 .kpi-row {
