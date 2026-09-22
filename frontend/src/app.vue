@@ -9,12 +9,18 @@ import {
   type CPIRow,
   type SelectedCategory,
 } from './cpi-data.ts'
+import type { PriceParseResult } from './data/price'
 
 const categories = ref<CategoryRow[]>([])
 const cpiData = ref<CPIRow[]>([])
 const selectedCategory = ref<SelectedCategory | null>(null)
+const priceData = ref<PriceParseResult | null>(null)
 const loading = ref(true)
 const error = ref('')
+
+function handlePriceParsed(result: PriceParseResult) {
+  priceData.value = result
+}
 
 onMounted(async () => {
   try {
@@ -41,7 +47,7 @@ onMounted(async () => {
         :categories="categories"
         @select="selectedCategory = $event"
       />
-      <PriceUpload />
+      <PriceUpload @data-parsed="handlePriceParsed" />
     </div>
 
     <p v-if="loading">Loading CPI data...</p>
@@ -51,6 +57,7 @@ onMounted(async () => {
       v-else
       :cpi-data="cpiData"
       :selected-category="selectedCategory"
+      :price-data="priceData"
     />
   </main>
 </template>

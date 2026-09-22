@@ -49,23 +49,73 @@
         <span>CSV or JSON</span>
       </div>
 
-      <p v-if="errorMessage" class="error-message">
-        {{ errorMessage }}
-      </p>
+      <div v-if="errorMessage || warnings.length || rowErrors.length">
+        <p v-if="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </p>
+
+        <p v-else-if="rowErrors.length" class="error-message">
+          {{ warnings[0] }}
+          <button
+            type="button"
+            class="details-button"
+            @click.stop="showDetails = true"
+          >
+            See details
+          </button>
+        </p>
+      </div>
+    </div>
+
+    <div v-if="showDetails" class="feedback-overlay" @click.self="showDetails = false">
+      <div class="feedback-modal">
+        <button
+          type="button"
+          class="modal-close"
+          aria-label="Close"
+          @click="showDetails = false"
+        >
+          ×
+        </button>
+
+        <p class="modal-message">{{ warnings[0] }}</p>
+
+        <div class="parse-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>Column</th>
+                <th>Issue</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="error in rowErrors" :key="error.row">
+                <td>{{ error.row }}</td>
+                <td>{{ getErrorColumn(error.reason) }}</td>
+                <td>{{ getErrorIssue(error.reason) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { parsePriceFile } from '../data/price'
+import type { PriceParseResult, PriceRowError } from '../data/price'
+import Papa from 'papaparse'
 
 const emit = defineEmits<{
-  'data-input': [
-    input:
-      | { type: 'file'; file: File }
-      | { type: 'paste'; content: string }
-  ]
+  'data-parsed': [result: PriceParseResult]
 }>()
+
+const warnings = ref<string[]>([])
+const rowErrors = ref<PriceRowError[]>([])
+const showDetails = ref(false)
 
 const fileInput = ref<HTMLInputElement | null>(null)
 const pasteArea = ref<HTMLTextAreaElement | null>(null)
@@ -97,6 +147,47 @@ function updateContent(content: string) {
   }
 }
 
+function parseContent(content: string, format: 'csv' | 'json') {
+  showDetails.value = false
+  const outcome = parsePriceFile(content, format)
+
+  warnings.value = []
+  rowErrors.value = []
+
+  if (!outcome.success) {
+    errorMessage.value = outcome.error.message
+    return
+  }
+
+  if (outcome.result.data.length === 0) {
+    errorMessage.value = 'No valid data found.'
+    return
+  }
+
+  errorMessage.value = ''
+  warnings.value = outcome.result.warnings
+  rowErrors.value = outcome.result.errors
+
+  emit('data-parsed', outcome.result)
+}
+
+function getErrorColumn(reason: string) {
+  const match = reason.match(/column "([^"]+)"/i)
+
+  if (match) return match[1]
+  if (reason.toLowerCase().includes('date')) return 'Date'
+
+  return '—'
+}
+
+function getErrorIssue(reason: string) {
+  if (reason.includes('Duplicate date')) return 'Duplicate date'
+  if (reason.includes('Missing or invalid date')) return 'Invalid date'
+  if (reason.includes('Invalid value')) return 'Invalid value'
+
+  return reason
+}
+
 async function processFile(file: File) {
   const requestId = ++fileRequestId
 
@@ -114,10 +205,11 @@ async function processFile(file: File) {
 
     updateContent(content)
 
-    emit('data-input', {
-      type: 'file',
-      file,
-    })
+    const format = file.name.toLowerCase().endsWith('.json')
+      ? 'json'
+      : 'csv'
+
+    parseContent(content, format)
   } catch {
     if (requestId !== fileRequestId) return
 
@@ -160,8 +252,6 @@ function focusPasteArea() {
 
 function handlePaste() {
   errorMessage.value = ''
-  // Allow the textarea to handle paste natively.
-  // handleInput will emit the updated content.
 }
 
 function handleInput() {
@@ -172,13 +262,17 @@ function handleInput() {
   inputContent.value = content
   errorMessage.value = ''
 
-  // Invalidate any pending file read.
   fileRequestId++
 
-  emit('data-input', {
-    type: 'paste',
-    content,
-  })
+  if (!content.trim()) return
+
+  const trimmedContent = content.trimStart()
+  const format = trimmedContent.startsWith('{')
+    || trimmedContent.startsWith('[')
+    ? 'json'
+    : 'csv'
+
+  parseContent(content, format)
 }
 
 function handleDragLeave(event: DragEvent) {
@@ -295,5 +389,97 @@ function handleDragLeave(event: DragEvent) {
   color: var(--color-danger, #c44);
   font-size: 12px;
   pointer-events: none;
+}
+
+.error-message:has(.details-button) {
+  color: #856404;
+}
+
+.details-button {
+  display: inline;
+  margin-left: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.feedback-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 35%);
+}
+
+.feedback-modal {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 12%);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: none;
+  color: #777;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-message {
+  margin: 0 30px 20px 0;
+  color: #856404;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.parse-table-wrap {
+  overflow-x: auto;
+}
+
+.parse-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.parse-table-wrap th,
+.parse-table-wrap td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.parse-table-wrap th {
+  color: #888;
+  font-weight: 500;
+}
+
+.parse-table-wrap td {
+  color: #555;
+}
+
+.parse-table-wrap th:first-child,
+.parse-table-wrap td:first-child {
+  width: 60px;
+}
+
+.parse-table-wrap th:nth-child(2),
+.parse-table-wrap td:nth-child(2) {
+  width: 120px;
 }
 </style>
