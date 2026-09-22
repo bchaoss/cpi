@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch, nextTick} from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as echarts from 'echarts'
 import type {
   CPIRow,
@@ -24,6 +24,9 @@ const priceChart = ref<HTMLDivElement | null>(null)
 let combinedInstance: echarts.ECharts | null = null
 let cpiInstance: echarts.ECharts | null = null
 let priceInstance: echarts.ECharts | null = null
+
+const legendSelection = ref<Record<string, boolean>>({})
+const priceColors = ['#7186a5', '#88a18a', '#c2a66f', '#b98686', '#84aab3', '#7b9b8c', '#be9a7a', '#9a87a6', '#b58d9d']
 
 const sortedCategoryCPIRows = computed(() => {
   if (!props.selectedCategory) return []
@@ -128,8 +131,68 @@ function createBaseChartOption(
     yAxis: {
       type: 'value',
       scale: true,
+      min: (value) => Math.min(value.min, 100),
+      max: (value) => Math.max(value.max, 100),
     },
   }
+}
+
+function formatAxisTooltip(params: unknown) {
+  const entries = Array.isArray(params) ? params : [params]
+  const formattedEntries = entries.map((entry) => {
+    if (!entry || typeof entry !== 'object') return ''
+    const tooltipEntry = entry as { data?: unknown; marker?: unknown; seriesName?: unknown }
+    const point = Array.isArray(tooltipEntry.data) ? tooltipEntry.data : []
+    const value = typeof point[1] === 'number' ? point[1].toFixed(2) : '—'
+    const marker = typeof tooltipEntry.marker === 'string' ? tooltipEntry.marker : ''
+    const seriesName = typeof tooltipEntry.seriesName === 'string' ? tooltipEntry.seriesName : ''
+    return `${marker}${echarts.format.encodeHTML(seriesName)}: ${value}`
+  }).filter(Boolean)
+  const firstEntry = entries[0]
+  const firstPoint = firstEntry && typeof firstEntry === 'object'
+    ? (firstEntry as { data?: unknown }).data
+    : undefined
+  const date = Array.isArray(firstPoint) && typeof firstPoint[0] === 'string'
+    ? firstPoint[0]
+    : ''
+  return [date, ...formattedEntries].filter(Boolean).join('<br>')
+}
+
+function createLineSeries(
+  name: string,
+  data: Array<[string, number | null]>,
+  color: string,
+): echarts.LineSeriesOption {
+  return {
+    name,
+    type: 'line',
+    data,
+    lineStyle: { color },
+    itemStyle: { color },
+    showSymbol: data.length === 1,
+    smooth: false,
+  }
+}
+
+function createLegend() {
+  return {
+    top: 5,
+    type: 'scroll' as const,
+    selected: legendSelection.value,
+  }
+}
+
+function updateLegendSelection(event: unknown) {
+  if (!event || typeof event !== 'object') return
+  const selected = (event as { selected?: unknown }).selected
+  if (!selected || typeof selected !== 'object' || Array.isArray(selected)) return
+  const entries = Object.entries(selected)
+  if (entries.some(([, value]) => typeof value !== 'boolean')) return
+  legendSelection.value = Object.fromEntries(entries) as Record<string, boolean>
+}
+
+function registerLegendListener(instance: echarts.ECharts) {
+  instance.on('legendselectchanged', updateLegendSelection)
 }
 
 function getChartDateRange() {
@@ -164,17 +227,19 @@ function drawCPIChart(instance: echarts.ECharts | null) {
         getChartDateRange().minDate,
         getChartDateRange().maxDate
       ),
+      tooltip: {
+        trigger: 'axis',
+        formatter: formatAxisTooltip,
+      },
       series: [
-        {
-          name: 'CPI',
-          type: 'line',
-          data: rows.map((row) => [
+        createLineSeries(
+          'CPI',
+          rows.map((row): [string, number | null] => [
             row.month_date,
             row.cpi,
           ]),
-          showSymbol: false,
-          smooth: false,
-        },
+          '#808080',
+        ),
       ],
     },
     true,
@@ -198,22 +263,60 @@ function drawPriceChart(instance: echarts.ECharts | null) {
         getChartDateRange().maxDate
       ),
       legend: {
-        top: 5,
-        type: 'scroll',
+        ...createLegend(),
       },
-      series: seriesList.map((series) => ({
-        name: series.name,
-        type: 'line',
-        data: series.prices.map((row) => [
+      tooltip: {
+        trigger: 'axis',
+        formatter: formatAxisTooltip,
+      },
+      series: seriesList.map((series, index) => createLineSeries(
+        series.name,
+        series.prices.map((row): [string, number | null] => [
           row.date,
           row.index,
         ]),
-        showSymbol: false,
-        smooth: false,
-      })),
+        priceColors[index % priceColors.length],
+      )),
     },
     true,
   )
+}
+
+function drawCombinedChart(instance: echarts.ECharts | null) {
+  if (!instance) return
+
+  const cpiRows = filteredCPIData.value
+  const priceSeries = filteredPriceData.value
+  const hasPricePoints = priceSeries.some((series) => series.prices.length)
+
+  if (!cpiRows.length && !hasPricePoints) {
+    instance.clear()
+    return
+  }
+
+  instance.setOption({
+    ...createBaseChartOption(
+      getChartDateRange().minDate,
+      getChartDateRange().maxDate,
+    ),
+    legend: createLegend(),
+    tooltip: {
+      trigger: 'axis',
+      formatter: formatAxisTooltip,
+    },
+    series: [
+      ...(cpiRows.length ? [createLineSeries(
+        'CPI',
+        cpiRows.map((row): [string, number | null] => [row.month_date, row.cpi]),
+        '#808080',
+      )] : []),
+      ...priceSeries.map((series, index) => createLineSeries(
+        series.name,
+        series.prices.map((row): [string, number | null] => [row.date, row.index]),
+        priceColors[index % priceColors.length],
+      )),
+    ],
+  }, true)
 }
 
 function disposeCharts() {
@@ -232,6 +335,8 @@ async function initCharts() {
 
   if (displayMode.value === 'combined' && combinedChart.value) {
     combinedInstance = echarts.init(combinedChart.value)
+    registerLegendListener(combinedInstance)
+    drawCombinedChart(combinedInstance)
   }
 
   if (displayMode.value === 'side-by-side') {
@@ -242,17 +347,29 @@ async function initCharts() {
 
     if (priceChart.value) {
       priceInstance = echarts.init(priceChart.value)
+      registerLegendListener(priceInstance)
       drawPriceChart(priceInstance)
     }
   }
 }
 
 function updateChart() {
-  if (displayMode.value === 'side-by-side') {
+  if (displayMode.value === 'combined') {
+    drawCombinedChart(combinedInstance)
+  } else {
     drawCPIChart(cpiInstance)
     drawPriceChart(priceInstance)
   }
 }
+
+const combinedEmptyState = computed(() => {
+  const hasCPI = filteredCPIData.value.length > 0
+  const hasPrice = filteredPriceData.value.some((series) => series.prices.length > 0)
+  if (!hasCPI && !hasPrice) return 'Select a CPI category and upload price data to view the comparison.'
+  if (!hasCPI) return 'CPI data is unavailable for the selected category.'
+  if (!hasPrice) return 'Upload price data to view your price trends.'
+  return ''
+})
 
 function handleResize() {
   combinedInstance?.resize()
@@ -311,7 +428,12 @@ onBeforeUnmount(() => {
 
     <div class="chart-box">
       <div class="chart-header">
-        <strong>Price Index Over Time</strong>
+        <div class="chart-title-group">
+          <strong>Price Index Over Time</strong>
+          <span v-if="displayMode === 'combined' && combinedEmptyState" class="chart-empty-message">
+            ({{ combinedEmptyState }})
+          </span>
+        </div>
         <span>Index (First period = 100)</span>
       </div>
 
@@ -320,9 +442,13 @@ onBeforeUnmount(() => {
           <!-- Combined: one chart with two series -->
           <div
             v-if="displayMode === 'combined'"
-            ref="combinedChart"
-            class="combined-chart"
-          ></div>
+            class="combined-chart-panel"
+          >
+            <div class="chart-subheader combined-chart-title">
+              <strong>Price vs. CPI Benchmark</strong>
+            </div>
+            <div ref="combinedChart" class="combined-chart"></div>
+          </div>
 
           <!-- Side by side: two independent charts -->
           <div
@@ -467,9 +593,19 @@ onBeforeUnmount(() => {
   font-size: 16px;
 }
 
+.chart-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
 .chart-header span {
   color: var(--color-text-secondary);
   font-size: 12px;
+}
+
+.chart-empty-message {
+  white-space: nowrap;
 }
 
 .chart-container {
@@ -490,6 +626,22 @@ onBeforeUnmount(() => {
 .chart-panel {
   min-width: 0;
   height: 100%;
+}
+
+.combined-chart-panel {
+  width: 100%;
+  max-width: 920px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.chart-subheader {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.combined-chart-title {
+  text-align: center;
 }
 
 .cpi-chart,
