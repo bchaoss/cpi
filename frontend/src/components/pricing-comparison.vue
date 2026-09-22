@@ -96,19 +96,6 @@ const filteredPriceData = computed(() => {
   })
 })
 
-const cpiChange = computed(() => {
-  const rows = filteredCPIData.value
-  if (rows.length < 2) return null
-
-  const first = rows[0].cpi
-  const last = rows[rows.length - 1].cpi
-
-  if (first === 0) return null
-
-  if (first === null || last === null || first === 0) return null
-  return ((last / first) - 1) * 100
-})
-
 function createBaseChartOption(
   minDate: string,
   maxDate: string,
@@ -475,23 +462,6 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
-
-    <div class="kpi-row">
-      <div class="kpi-box">
-        <span>Our Price Change</span>
-        <strong>+xx.x%</strong>
-      </div>
-      <div class="kpi-box">
-        <span>CPI Change</span>
-        <strong>
-          {{ cpiChange === null ? '—' : `${cpiChange.toFixed(1)}%` }}
-        </strong>
-      </div>
-      <div class="kpi-box">
-        <span>Difference</span>
-        <strong>+x.x pp</strong>
-      </div>
-    </div>
   </section>
 </template>
 
@@ -663,43 +633,6 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
-.kpi-row {
-  display: flex;
-  margin-top: 24px;
-  padding: 18px 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.kpi-box {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  padding: 0 24px;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-}
-
-.kpi-box:first-child {
-  padding-left: 0;
-}
-
-.kpi-box + .kpi-box {
-  border-left: 1px solid var(--color-border);
-}
-
-.kpi-box span {
-  color: var(--color-text-secondary);
-  font-size: 12px;
-}
-
-.kpi-box strong {
-  font-size: 20px;
-  font-weight: 600;
-}
-
 @media (max-width: 768px) {
   .filter-row {
     flex-wrap: wrap;
@@ -713,28 +646,12 @@ onBeforeUnmount(() => {
   .chart-grid {
     grid-template-columns: 1fr;
   }
-
-  .kpi-box {
-    padding: 0 12px;
-  }
 }
 
 @media (max-width: 480px) {
   .chart-header {
     flex-direction: column;
     gap: 4px;
-  }
-
-  .kpi-box {
-    padding: 0 8px;
-  }
-
-  .kpi-box span {
-    font-size: 11px;
-  }
-
-  .kpi-box strong {
-    font-size: 15px;
   }
 }
 </style>
