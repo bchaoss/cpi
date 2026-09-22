@@ -34,12 +34,23 @@ models:
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
-            combination_of_columns:
-              - category1_code
-              - category2_code
-              - category3_code
-              - category4_code
-              - category_name
+            combination_of_columns: [category1_code, category2_code, category3_code, category4_code]
+
+  - name: item_structure
+    columns:
+      - name: category_code
+        data_tests: [not_null, unique]
+
+  - name: cpi
+    columns:
+      - name: month_date
+        data_tests: [not_null]
+      - name: category_code
+        data_tests: [not_null]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month_date, category_code]
 
 
 unit_tests:

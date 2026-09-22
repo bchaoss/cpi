@@ -25,14 +25,8 @@ let businessInstance: echarts.ECharts | null = null
 const filteredData = computed(() => {
   if (!props.selectedCategory) return []
 
-  const codeField = `category${props.selectedCategory.level}_code` as
-    | 'category1_code'
-    | 'category2_code'
-    | 'category3_code'
-    | 'category4_code'
-
   let rows = props.cpiData
-    .filter((row) => row[codeField] === props.selectedCategory?.code)
+    .filter((row) => row.category_code === props.selectedCategory?.code)
     .sort((a, b) => a.month_date.localeCompare(b.month_date))
 
   if (timeRange.value !== 'all') {

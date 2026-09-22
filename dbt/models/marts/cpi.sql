@@ -15,15 +15,8 @@ inner join {{ ref('item_structure') }} AS a
   on c.item_code = a.category_code
 select
   c.month_date,
-  a.category1_code,
-  a.category1_name,
-  a.category2_code,
-  a.category2_name,
-  a.category3_code,
-  a.category3_name,
-  a.category4_code,
-  a.category4_name,
+  a.category_code,
   c.cpi,
   i.relative_importance
-order by 1 desc, 3,5,7,9
+order by 1 desc, 2
 

@@ -10,8 +10,9 @@ export interface CategoryRow {
   category_code: string
 }
 
-export interface CPIRow extends CategoryRow {
+export interface CPIRow {
   month_date: string
+  category_code: string
   cpi: number
   relative_importance: number
 }
