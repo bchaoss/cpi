@@ -2,16 +2,17 @@
 
 An agent-accessible public data product for CPI data and Price benchmarking.
 
-The project publishes curated CPI datasets together with machine-readable metadata and documentation. Agents and people should be able to discover the datasets, understand their statistical meaning, retrieve the underlying files, and use CPI as a reference when analyzing Price movements.
+The project currently publishes curated CPI datasets and documentation. Public catalog metadata is planned; it has not yet been published. Agents and people should be able to discover the datasets, understand their statistical meaning, retrieve the underlying files, and use CPI as a reference when analyzing Price movements.
 
 ## Project structure
 
 - `dbt/` — existing data ingestion, transformation, and validation project. Keep this as the source of truth for CPI transformations and model-level metadata.
 - `data/` — published, versioned data files. Generated outputs only; do not edit generated datasets manually.
-- `metadata/` — public dataset descriptions and machine-readable catalog metadata.
+- `metadata/` — reserved for public dataset descriptions and machine-readable catalog metadata; currently contains design guidance only.
 - `docs/` — product, methodology, data dictionary, and agent access documentation.
 - `pages/` — plain HTML pages for human-readable discovery and search indexing.
 - `index.html` — minimal static entry page.
+- `llms.txt` — supplementary agent-oriented navigation file.
 - `frontend/` — legacy Vue application retained temporarily during the migration. It is not part of the target product architecture.
 
 ## Design principles
@@ -26,6 +27,6 @@ The project publishes curated CPI datasets together with machine-readable metada
 
 ## Current status
 
-The repository is being migrated from a chart-oriented application to a static, agent-accessible data product. The existing dbt project is retained while the publication contract and static site are established.
+The repository is being migrated from a chart-oriented application to a static, agent-accessible data product. The two generated CSV distributions are committed under `data/`; public DCAT or Schema.org catalog metadata and automated source downloads or scheduled publication are not yet implemented.
 
-See [Architecture](docs/architecture.md) and [Data contract](docs/data-contract.md).
+See [Architecture](docs/architecture.md), [Data contract](docs/data-contract.md), and [Agent access](docs/agent-access.md).
