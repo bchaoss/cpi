@@ -1,0 +1,22 @@
+# CPI Price Benchmark
+
+> Curated CPI data, metadata, and documentation for agent-accessible Price benchmarking.
+
+CPI Price Benchmark publishes structured CPI datasets and documentation. The public data files and their metadata are the primary product interface.
+
+## Start here
+
+- [About](https://github.com/bchaoss/cpi/blob/main/pages/about.html)
+- [Architecture](https://github.com/bchaoss/cpi/blob/main/docs/architecture.md)
+- [Public data contract](https://github.com/bchaoss/cpi/blob/main/docs/data-contract.md)
+- [Agent access guide](https://github.com/bchaoss/cpi/blob/main/docs/agent-access.md)
+
+## Important interpretation
+
+CPI is an index for a defined consumer basket and population. It is an analytical reference for examining Price movements, not an individual product price or a direct measure of a reasonable selling price.
+
+## Availability
+
+The repository is in the process of migrating to the public data-product architecture. Dataset download URLs and machine-readable catalog records will be listed here when the corresponding datasets have been generated, validated, and published.
+
+This file is a supplementary navigation aid, not a required protocol for accessing the data.
