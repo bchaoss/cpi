@@ -11,13 +11,13 @@
   <p>CPI Price Benchmark publishes curated monthly CPI-U observations and the corresponding BLS category hierarchy as downloadable static data files.</p>
   <h2>Monthly CPI observations</h2>
   <p>One row per CPI reference month and category code. The dataset combines the CPI index value with the BLS Relative Importance value for the same category and month. CPI values retain the BLS index scale and are not rebased by this project.</p>
-  <p>Planned distribution: <code>/data/cpi-monthly.csv</code>.</p>
+  <p><a href="../data/cpi-monthly.csv">Download cpi-monthly.csv</a> (10,464 observations; 2023-01 through 2026-08).</p>
   <h2>CPI category hierarchy</h2>
   <p>One row per unique CPI category code, with category names and ancestor codes and names. Use this dataset to interpret category codes in the monthly observations.</p>
-  <p>Planned distribution: <code>/data/cpi-categories.csv</code>.</p>
+  <p><a href="../data/cpi-categories.csv">Download cpi-categories.csv</a> (290 category records).</p>
   <h2>Data documentation</h2>
-  <p>Field definitions are maintained in the dbt model YAML and summarized in the <a href="../data/README.md">published data directory documentation</a>. See the <a href="../docs/data-contract.md">public data contract</a> for file-level requirements.</p>
-  <p>These distributions become available after the data pipeline has generated and validated a release. The repository migration is in progress; do not treat the planned paths above as currently published downloads.</p>
+  <p>Field definitions are maintained in the <a href="../dbt/models/schema.yml">dbt model YAML</a> and summarized in the <a href="../data/README.md">published data directory documentation</a>. See the <a href="../docs/data-contract.md">public data contract</a> for schemas, grain, and missing-value conventions.</p>
+  <p>The CSV files are committed generated outputs. They are updated only when the data pipeline is run and a new release is committed; there is no scheduled refresh yet.</p>
   <p><a href="/">CPI Price Benchmark</a></p>
 </body>
 </html>
