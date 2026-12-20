@@ -12,8 +12,8 @@ Grain: one row per CPI reference month and BLS CPI category code. The current co
 | --- | --- | --- | --- |
 | `month_date` | ISO date (`YYYY-MM-DD`) | First calendar day of the CPI reference month. | Required |
 | `category_code` | String | BLS CPI item code identifying the category. | Required |
-| `cpi` | Number | CPI index value as published by BLS; not rebased by this project. | Required |
-| `relative_importance` | Number | BLS Relative Importance value for the same category and reference month. | Nullable; blank when no matching value is available. |
+| `cpi` | Number | CPI index value as published by BLS; not rebased by this project. | No missing values in the current file; the dbt schema does not currently declare a `not_null` test for this column. |
+| `relative_importance` | Number | BLS Relative Importance value for the same category and reference month. | Nullable; blank when the joined BLS Relative Importance value is unavailable. |
 
 The current file has no duplicate `(month_date, category_code)` keys. It contains 244 blank `relative_importance` values; consumers must treat these as missing, not zero.
 
