@@ -2,21 +2,31 @@
 
 > Curated CPI data, metadata, and documentation for agent-accessible Price benchmarking.
 
-CPI Price Benchmark publishes structured CPI datasets and documentation. The public data files and their metadata are the primary product interface.
+CPI Price Benchmark publishes structured CPI datasets and documentation. Public data files and their metadata are the primary product interface.
 
 ## Start here
 
 - [About](/pages/about.html)
+- [CPI datasets](/pages/data.html)
+- [CPI as a Price benchmark](/pages/price-benchmark.html)
 - [Architecture](/docs/architecture.md)
 - [Public data contract](/docs/data-contract.md)
 - [Agent access guide](/docs/agent-access.md)
 
+## Published datasets
+
+The dbt publication models are configured to generate:
+- `/data/cpi-monthly.csv`: monthly CPI observations by category, joined to BLS Relative Importance.
+- `/data/cpi-categories.csv`: CPI category codes and hierarchy names.
+
+These are generated outputs. They are not available until the data pipeline has run successfully and the release has been published. Field semantics are maintained in `dbt/models/schema.yml`.
+
 ## Important interpretation
 
-CPI is an index for a defined consumer basket and population. It is an analytical reference for examining Price movements, not an individual product price or a direct measure of a reasonable selling price.
+CPI is an index for a defined consumer basket and population. It is an analytical reference for examining Price movements, not an individual product price or a direct measure of a reasonable selling price. A difference between a product's Price trend and CPI does not by itself establish overpricing, underpricing, or causation.
 
-## Availability
+## Data build
 
-The repository is in the process of migrating to the public data-product architecture. Dataset download URLs and machine-readable catalog records will be listed here when the corresponding datasets have been generated, validated, and published.
+The dbt project uses DuckDB. See [dbt setup](/dbt/README.md) for the local build requirements. Raw BLS source files are not committed to the repository.
 
 This file is a supplementary navigation aid, not a required protocol for accessing the data.
