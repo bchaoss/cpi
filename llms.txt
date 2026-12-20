@@ -6,10 +6,10 @@ CPI Price Benchmark publishes structured CPI datasets and documentation. The pub
 
 ## Start here
 
-- [About](https://github.com/bchaoss/cpi/blob/main/pages/about.html)
-- [Architecture](https://github.com/bchaoss/cpi/blob/main/docs/architecture.md)
-- [Public data contract](https://github.com/bchaoss/cpi/blob/main/docs/data-contract.md)
-- [Agent access guide](https://github.com/bchaoss/cpi/blob/main/docs/agent-access.md)
+- [About](/pages/about.html)
+- [Architecture](/docs/architecture.md)
+- [Public data contract](/docs/data-contract.md)
+- [Agent access guide](/docs/agent-access.md)
 
 ## Important interpretation
 
