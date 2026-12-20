@@ -1,11 +1,4 @@
-{{ config(
-  materialized='view',
-  post_hook=[ "
-    COPY {{ this }}
-    TO '../data/cpi-monthly.csv'
-    (FORMAT CSV, HEADER true)
-  " ]
-) }}
+{{ config(materialized='view') }}
 
 from {{ ref('stg_cpi_data') }} AS c
 left join {{ ref('stg_relative_importance') }} AS i
