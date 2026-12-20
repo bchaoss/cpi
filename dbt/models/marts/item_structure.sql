@@ -6,8 +6,8 @@
       from {{ this }}
       order by 1,2,3
     )
-    TO '../frontend/public/data/item_structure.json'
-    (FORMAT JSON, ARRAY true)
+    TO '../data/cpi-categories.csv'
+    (FORMAT CSV, HEADER true)
   " ]
 ) }}
 
@@ -52,7 +52,7 @@ hierarchy AS (
     w2 AS (partition by group1, group2 order by row_id),
     w3 AS (partition by group1, group2, group3 order by row_id)
 )
- 
+
 from hierarchy
 select
   category1_code,
