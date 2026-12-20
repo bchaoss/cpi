@@ -1,23 +1,23 @@
 # Agent access
 
-CPI Price Benchmark is intended to be usable by agents without requiring a proprietary client or an interactive website.
+CPI Price Benchmark is designed for agents to use without a proprietary client or interactive website.
 
 ## Discovery
 
-Start from the project homepage and this document. Follow dataset catalog and documentation links to identify the relevant CPI series and its downloadable distribution.
+Start from the project homepage, `/llms.txt`, and the [CPI datasets page](/pages/data.html). The current downloadable distributions are linked directly from that page.
 
 ## Retrieval
 
-Use the published HTTPS file URL directly. CSV is the baseline format for tabular observations; JSON is suitable for compact category lookups and hierarchical metadata. Do not assume an API or MCP endpoint exists.
+Download the published CSV files over HTTPS: `/data/cpi-monthly.csv` for monthly CPI observations and `/data/cpi-categories.csv` for category hierarchy lookup. CSV is the currently published tabular format. No JSON distribution, parameterized API, or MCP endpoint is currently published.
 
 ## Interpretation
 
-Read the dataset description and data dictionary before using any values. Confirm the population, geography, seasonal adjustment, frequency, units, date coverage, category definition, and missing-value conventions. Preserve the source and release information when reusing the data.
+Read the [public data contract](/docs/data-contract.md) and [dbt model descriptions](/dbt/models/schema.yml) before using values. The monthly dataset represents CPI-U for U.S. city average, not seasonally adjusted, regular monthly observations. Confirm category relevance, geography, time period, units, date coverage, and missing-value conventions. Empty CSV fields represent missing values; blank Relative Importance values are not zero.
 
 ## Price comparison
 
-When comparing an external Price series with CPI, first assess whether the CPI category, geography, and time period are appropriate proxies for the product and market. Make the comparison method and limitations explicit. Do not interpret a difference from CPI as proof of overpricing, underpricing, or causation.
+When comparing an external Price series with CPI, assess whether the CPI category, geography, and time period are appropriate references for the product and market. Make the comparison method and limitations explicit. A difference from CPI does not prove overpricing, underpricing, or causation.
 
 ## Machine-readable metadata
 
-The project intends to publish standards-based dataset metadata alongside the files. Metadata must describe actual public distributions and must remain consistent with the exported data. A machine-readable description does not replace reading the statistical methodology.
+The `metadata/` directory currently documents the intended metadata approach; it does not yet contain a published DCAT catalog or Schema.org Dataset record. Do not assume those metadata distributions exist. When added, they must describe the actual public CSV files and remain consistent with their schemas and coverage.
