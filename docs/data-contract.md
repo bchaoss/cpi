@@ -1,32 +1,52 @@
 # Public data contract
 
-This document defines the requirements for files published by CPI Price Benchmark. It is a contract for future exports; it does not claim that the corresponding public datasets have already been generated.
+This contract describes the two CSV distributions currently committed under `data/`. Their schemas are derived from the dbt marts and must remain synchronized with `dbt/models/schema.yml`.
 
-## Dataset requirements
+## Published distributions
 
-Every published dataset must document its name, description, source, statistical population, geography, seasonal adjustment status where applicable, frequency, unit, date coverage, update cadence, category/classification system, missing-value behavior, and known limitations.
+### `/data/cpi-monthly.csv`
 
-Every tabular file must have a stable column order and documented column names and types. Dates must use an unambiguous ISO 8601 representation. Numeric values must remain numeric rather than being formatted for display. Missing values must use a consistent null/empty representation documented for the format.
+Grain: one row per CPI reference month and BLS CPI category code. The current committed file contains 10,464 observations covering 2023-01 through 2026-08.
 
-## Candidate public resources
+| Column | Type | Meaning | Nullability |
+| --- | --- | --- | --- |
+| `month_date` | ISO date (`YYYY-MM-DD`) | First calendar day of the CPI reference month. | Required |
+| `category_code` | String | BLS CPI item code identifying the category. | Required |
+| `cpi` | Number | CPI index value as published by BLS; not rebased by this project. | Required |
+| `relative_importance` | Number | BLS Relative Importance value for the same category and reference month. | Nullable; blank when no matching value is available. |
 
-The following are intended resource concepts, not finalized filenames or schemas:
+The current file has no duplicate `(month_date, category_code)` keys. It contains 244 blank `relative_importance` values; consumers must treat these as missing, not zero.
 
-- Monthly CPI observations by category.
-- Relative importance observations by category and period.
-- CPI category hierarchy and category lookup.
-- Dataset catalog and field-level data dictionary.
+### `/data/cpi-categories.csv`
 
-The final grain and fields must be derived from the validated dbt models, not invented independently in the publication layer.
+Grain: one row per unique BLS CPI category code. The current committed file contains 290 category records.
+
+| Column | Type | Meaning | Nullability |
+| --- | --- | --- | --- |
+| `category1_code` | String | Top-level category code. | Nullable for absent levels |
+| `category1_name` | String | Top-level category name. | Nullable for absent levels |
+| `category2_code` | String | Second-level category code. | Nullable for absent levels |
+| `category2_name` | String | Second-level category name. | Nullable for absent levels |
+| `category3_code` | String | Third-level category code. | Nullable for absent levels |
+| `category3_name` | String | Third-level category name. | Nullable for absent levels |
+| `category4_code` | String | Fourth-level category code. | Nullable for absent levels |
+| `category4_name` | String | Fourth-level category name. | Nullable for absent levels |
+| `category_code` | String | Unique BLS CPI item code for this row; equals the deepest available hierarchy code. | Required |
+
+The current file has no duplicate `category_code` values. Category codes in the monthly observations all resolve to this hierarchy file.
 
 ## Statistical interpretation
 
-CPI is an index measuring price change for a defined consumer basket and population. It is not an individual product's observed market price, a competitor price, or a direct measure of a reasonable selling price.
+The monthly dataset represents CPI-U for U.S. city average, not seasonally adjusted, regular monthly observations, joined to BLS Relative Importance where available. CPI is an index measuring price change for a defined consumer basket and population. It is not an individual product's observed market price, a competitor price, or a direct measure of a reasonable selling price.
 
-A Price-to-CPI comparison is an analytical reference. Its interpretation depends on category alignment, geography, period, product composition, and the chosen comparison method. Documentation must state these assumptions and avoid causal or normative claims.
+A Price-to-CPI comparison is an analytical reference. Its interpretation depends on category alignment, geography, period, product composition, and the chosen comparison method. A difference between a product's Price trend and CPI does not by itself establish overpricing, underpricing, or causation.
+
+## File and missing-value conventions
+
+CSV files include a header row, use commas as delimiters, and encode missing values as empty fields. Dates use the first day of the CPI reference month in ISO date form. Numeric values are unformatted numeric values, not display strings. Category codes are strings and should not be treated as numbers.
 
 ## Release integrity
 
-Each release should record its source reference or retrieval date, generation timestamp, data-through date, schema version, and validation status. Public metadata must point to the exact downloadable files for that release.
+The CSVs are generated by `dbt/macros/publish_data.sql` from the `cpi` and `item_structure` marts. Run `dbt build` successfully before `dbt run-operation publish_data`, from the `dbt/` directory. The committed files are generated release artifacts; do not edit them manually.
 
-Do not publish a dataset when its required validation fails. Do not silently change the meaning or grain of an existing file while retaining the same contract.
+The current files are committed to the repository and served as static files at the paths above. The repository does not yet automate source downloads or scheduled publication. Check the file contents and repository revision when determining freshness; do not assume the files update automatically.
