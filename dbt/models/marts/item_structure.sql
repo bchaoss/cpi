@@ -1,15 +1,4 @@
-{{ config(
-  materialized='table',
-  post_hook=[ "
-    COPY (
-      select *
-      from {{ this }}
-      order by 1,2,3
-    )
-    TO '../data/cpi-categories.csv'
-    (FORMAT CSV, HEADER true)
-  " ]
-) }}
+{{ config(materialized='table') }}
 
 with base AS (
   from {{ ref('stg_item_structure') }}
