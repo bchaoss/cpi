@@ -2,8 +2,8 @@
   materialized='view',
   post_hook=[ "
     COPY {{ this }}
-    TO '../frontend/public/data/cpi.json'
-    (FORMAT JSON, ARRAY true)
+    TO '../data/cpi-monthly.csv'
+    (FORMAT CSV, HEADER true)
   " ]
 ) }}
 
@@ -18,5 +18,4 @@ select
   a.category_code,
   c.cpi,
   i.relative_importance
-order by 1 desc, 2
-
+order by 1, 2
