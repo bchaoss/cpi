@@ -2,8 +2,10 @@ version: 2
 
 sources:
   - name: local_bls_files
+    description: Local copies of public BLS CPI source files used to build the published datasets.
     tables:
       - name: raw_cpi_data
+        description: BLS CPI-U index observations from cu.data.0.Current.
         config:
           external_location: "read_csv(
                                 './data/cu.data.0.Current',
@@ -13,6 +15,7 @@ sources:
                               )"
 
       - name: raw_aspect
+        description: BLS CPI metadata aspects from cu.aspect, filtered to Relative Importance for this project.
         config:
           external_location: "read_csv(
                                 './data/cu.aspect',
@@ -22,52 +25,96 @@ sources:
                               )"
 
       - name: raw_item_structure
-        description: >
-          CPI item aggregation tree downloaded from https://www.bls.gov/cpi/additional-resources/cpi-item-aggregation.htm,
-          manually converted from xlsx to csv for ingestion.
+        description: CPI item aggregation hierarchy downloaded from the BLS CPI item aggregation resource and converted from XLSX to CSV.
         config:
           external_location: "read_csv(
                                 './data/cpi-basic-item-aggregation.csv',
                                 header = true
                               )"
 
-
 models:
   - name: stg_cpi_data
     description: >
-      Staging model for monthly CPI-U (CU) data of U.S. city average (0000), not seasonally adjusted (U), regular monthly publication (R),
-      according to https://www.bls.gov/cpi/factsheets/cpi-series-ids.htm.
-      Filters:
-        - Excludes footnoted records, especially 'X' for missing data from the 2025 funding lapse.
-        - Monthly periods (M01~M12), excluding annual averages (M13).
+      Staging model for monthly CPI-U (CU) data for U.S. city average (0000),
+      not seasonally adjusted (U), regular monthly publication (R). Excludes
+      footnoted observations and annual averages (M13), retaining monthly
+      periods M01 through M12.
+    columns:
+      - name: month_date
+        description: First calendar day of the CPI reference month.
+      - name: item_code
+        description: BLS CPI item code extracted from the series identifier.
+      - name: cpi
+        description: CPI index value as published by BLS, not rebased by this project.
 
   - name: stg_relative_importance
     description: >
-      Staging model for monthly CPI-U Relative Importance data (aspect type 'I', according to https://www.bls.gov/cpi/factsheets/using-cpi-metadata-aspect-files.htm). 
-      Applies the same filters as `stg_cpi_data`.
+      Staging model for monthly CPI-U Relative Importance observations
+      (aspect type I) for U.S. city average, not seasonally adjusted series.
+      Applies the same footnote, monthly-period, and series filters as stg_cpi_data.
+    columns:
+      - name: month_date
+        description: First calendar day of the CPI reference month.
+      - name: item_code
+        description: BLS CPI item code extracted from the series identifier.
+      - name: relative_importance
+        description: Relative Importance value supplied by BLS for the item and reference month.
 
   - name: stg_item_structure
+    description: Staging representation of the BLS CPI item aggregation hierarchy.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: [category1_code, category2_code, category3_code, category4_code]
 
   - name: item_structure
+    description: >
+      Resolved CPI item hierarchy. Each row represents one unique CPI category
+      code and includes its ancestor category codes and names.
     columns:
+      - name: category1_code
+        description: Top-level CPI category code.
+      - name: category1_name
+        description: Top-level CPI category name.
+      - name: category2_code
+        description: Second-level CPI category code, when applicable.
+      - name: category2_name
+        description: Second-level CPI category name, when applicable.
+      - name: category3_code
+        description: Third-level CPI category code, when applicable.
+      - name: category3_name
+        description: Third-level CPI category name, when applicable.
+      - name: category4_code
+        description: Fourth-level CPI category code, when applicable.
+      - name: category4_name
+        description: Fourth-level CPI category name, when applicable.
       - name: category_code
+        description: >
+          Unique BLS CPI item code for this category. This is the key used to
+          join category hierarchy records to CPI observations.
         data_tests: [not_null, unique]
 
   - name: cpi
+    description: >
+      Published monthly CPI-U dataset joined to the BLS item hierarchy and
+      Relative Importance observations. One row per reference month and
+      category code. CPI values retain the BLS index scale and are not
+      rebased to 100 by this model.
     columns:
       - name: month_date
+        description: First calendar day of the CPI reference month.
         data_tests: [not_null]
       - name: category_code
+        description: BLS CPI item code identifying the category.
         data_tests: [not_null]
+      - name: cpi
+        description: CPI index value as published by BLS; not seasonally adjusted.
+      - name: relative_importance
+        description: BLS Relative Importance value for the category and reference month.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: [month_date, category_code]
-
 
 unit_tests:
   - name: test_item_structure_hierarchy
