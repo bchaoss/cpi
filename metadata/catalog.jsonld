@@ -12,7 +12,7 @@
       "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-monthly",
       "@type": "dcat:Dataset",
       "dcterms:title": "Monthly CPI-U observations",
-      "dcterms:description": "Monthly, not seasonally adjusted CPI-U observations for U.S. city average, joined to BLS Relative Importance values where available. One record per CPI reference month and BLS category code. CPI values retain the BLS index scale and are not rebased by this project. Current temporal coverage: 2023-01 through 2026-08; coverage is recalculated from the published CSV during each data update.",
+      "dcterms:description": "Monthly, not seasonally adjusted CPI-U observations for U.S. city average, joined to BLS Relative Importance values where available. One record per CPI reference month and BLS category code. CPI values retain the BLS index scale and are not rebased by this project.",
       "dcterms:accrualPeriodicity": {
         "@id": "http://purl.org/cld/freq/monthly"
       },
