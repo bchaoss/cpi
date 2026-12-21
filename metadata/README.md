@@ -1,9 +1,9 @@
 # Metadata
 
-This directory is reserved for public, machine-readable descriptions of published datasets.
+The public catalog is published as [catalog.jsonld](catalog.jsonld), using the W3C DCAT vocabulary in JSON-LD.
 
-The internal source of truth for model descriptions, columns, tests, and lineage remains the dbt project. Public catalog metadata should reuse dbt metadata and add only publication-specific facts that dbt cannot know, such as public distribution URLs, media types, license, and release information.
+The catalog describes the two public CSV datasets and their downloadable distributions. It provides stable dataset identifiers, titles, descriptions, landing pages, formats, media types, and download URLs. Dataset field definitions and transformation semantics remain maintained in `dbt/models/schema.yml`; the catalog complements rather than duplicates that source of truth.
 
-Prefer established vocabularies rather than inventing a project-specific schema. DCAT is the primary candidate for dataset catalog descriptions; Schema.org Dataset JSON-LD can be embedded in relevant HTML pages for search discovery.
+Keep catalog records synchronized with the files under `data/` and the public data contract. Do not add release dates, licenses, publishers, temporal coverage, or other facts unless they have been verified and can be maintained reliably. Validate that every distribution URL resolves and that each record describes the actual published file.
 
-Do not publish placeholder records that imply a dataset or distribution exists when it has not yet been generated and validated. Each catalog record must resolve to a real public file and describe its actual schema and coverage.
+Schema.org Dataset JSON-LD may be added to HTML pages later if there is a concrete search-discovery need. DCAT is the canonical public catalog in this repository.
