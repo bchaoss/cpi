@@ -1,6 +1,6 @@
 # Public data contract
 
-This contract describes the two CSV distributions currently committed under `data/`. Their schemas are derived from the dbt marts and must remain synchronized with `dbt/models/schema.yml`.
+This contract describes the two CSV distributions currently committed under `data/`. Their schemas are derived from the dbt marts and must remain synchronized with `dbt/models/schema.yml`. The machine-readable DCAT catalog at [`/metadata/catalog.jsonld`](/metadata/catalog.jsonld) describes both datasets and their downloadable CSV distributions; it complements this field-level contract.
 
 ## Published distributions
 
