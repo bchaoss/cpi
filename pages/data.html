@@ -15,9 +15,10 @@
   <h2>CPI category hierarchy</h2>
   <p>One row per unique CPI category code, with category names and ancestor codes and names. Use this dataset to interpret category codes in the monthly observations.</p>
   <p><a href="../data/cpi-categories.csv">Download cpi-categories.csv</a> (290 category records).</p>
-  <h2>Data documentation</h2>
+  <h2>Data documentation and metadata</h2>
   <p>Field definitions are maintained in the <a href="../dbt/models/schema.yml">dbt model YAML</a> and summarized in the <a href="../data/README.md">published data directory documentation</a>. See the <a href="../docs/data-contract.md">public data contract</a> for schemas, grain, and missing-value conventions.</p>
-  <p>The CSV files are committed generated outputs. They are updated only when the data pipeline is run and a new release is committed; there is no scheduled refresh yet.</p>
+  <p>The machine-readable dataset catalog is available as <a href="../metadata/catalog.jsonld">DCAT JSON-LD metadata</a>. It describes both datasets and links to their CSV distributions.</p>
+  <p>The GitHub Actions workflow downloads BLS source files and republishes the generated CSVs monthly when their contents change; manual runs are also supported.</p>
   <p><a href="/">CPI Price Benchmark</a></p>
 </body>
 </html>
