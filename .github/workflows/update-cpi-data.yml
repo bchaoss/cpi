@@ -45,9 +45,12 @@ jobs:
       - name: Update and validate DCAT catalog
         run: python scripts/validate-catalog.py --update
 
-      - name: Commit updated data and catalog
+      - name: Generate Schema.org JSON-LD
+        run: python scripts/dcat_to_schemaorg.py
+
+      - name: Commit updated data, catalog, and data page
         run: |
-          git add data/cpi-monthly.csv data/cpi-categories.csv metadata/catalog.jsonld
+          git add data/cpi-monthly.csv data/cpi-categories.csv metadata/catalog.jsonld pages/data.html
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0
