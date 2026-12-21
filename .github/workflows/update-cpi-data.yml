@@ -42,9 +42,12 @@ jobs:
           dbt build --profiles-dir .
           dbt run-operation publish_data --profiles-dir .
 
-      - name: Commit updated CSV files
+      - name: Update and validate DCAT catalog
+        run: python scripts/validate-catalog.py --update
+
+      - name: Commit updated data and catalog
         run: |
-          git add data/cpi-monthly.csv data/cpi-categories.csv
+          git add data/cpi-monthly.csv data/cpi-categories.csv metadata/catalog.jsonld
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0

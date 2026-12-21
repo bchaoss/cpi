@@ -1,0 +1,96 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/"
+  },
+  "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld",
+  "@type": "dcat:Catalog",
+  "dcterms:title": "CPI Price Benchmark dataset catalog",
+  "dcterms:description": "A catalog of curated CPI datasets published for statistical reference and Price benchmarking. The monthly CPI dataset is refreshed by a scheduled GitHub Actions workflow after the BLS release window; dcterms:modified records the most recent data-file update.",
+  "dcat:dataset": [
+    {
+      "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-monthly",
+      "@type": "dcat:Dataset",
+      "dcterms:title": "Monthly CPI-U observations",
+      "dcterms:description": "Monthly, not seasonally adjusted CPI-U observations for U.S. city average, joined to BLS Relative Importance values where available. One record per CPI reference month and BLS category code. CPI values retain the BLS index scale and are not rebased by this project. Current temporal coverage: 2023-01 through 2026-08; coverage is recalculated from the published CSV during each data update.",
+      "dcterms:accrualPeriodicity": {
+        "@id": "http://purl.org/cld/freq/monthly"
+      },
+      "dcat:keyword": [
+        "Consumer Price Index",
+        "CPI-U",
+        "monthly CPI",
+        "Relative Importance",
+        "United States",
+        "Price benchmarking"
+      ],
+      "dcat:landingPage": {
+        "@id": "https://cpi-price-benchmark.vercel.app/pages/data.html"
+      },
+      "dcterms:relation": [
+        {
+          "@id": "https://cpi-price-benchmark.vercel.app/docs/data-contract.md"
+        },
+        {
+          "@id": "https://cpi-price-benchmark.vercel.app/dbt/models/schema.yml"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-monthly-csv",
+          "@type": "dcat:Distribution",
+          "dcterms:title": "Monthly CPI observations CSV",
+          "dcterms:description": "CSV distribution with one row per month_date and category_code.",
+          "dcat:downloadURL": {
+            "@id": "https://cpi-price-benchmark.vercel.app/data/cpi-monthly.csv"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          }
+        }
+      ],
+      "dcterms:temporal": {
+        "@type": "dcterms:PeriodOfTime",
+        "dcat:startDate": "2023-01-01",
+        "dcat:endDate": "2026-08-01"
+      }
+    },
+    {
+      "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-categories",
+      "@type": "dcat:Dataset",
+      "dcterms:title": "CPI category hierarchy",
+      "dcterms:description": "The BLS CPI item aggregation hierarchy, with one record per category code and its available ancestor category codes and names. Use it to interpret category_code values in the monthly CPI observations.",
+      "dcat:keyword": [
+        "CPI categories",
+        "BLS item codes",
+        "CPI classification",
+        "category hierarchy"
+      ],
+      "dcat:landingPage": {
+        "@id": "https://cpi-price-benchmark.vercel.app/pages/data.html"
+      },
+      "dcterms:relation": [
+        {
+          "@id": "https://cpi-price-benchmark.vercel.app/docs/data-contract.md"
+        },
+        {
+          "@id": "https://cpi-price-benchmark.vercel.app/dbt/models/schema.yml"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-categories-csv",
+          "@type": "dcat:Distribution",
+          "dcterms:title": "CPI category hierarchy CSV",
+          "dcterms:description": "CSV distribution with one row per category_code.",
+          "dcat:downloadURL": {
+            "@id": "https://cpi-price-benchmark.vercel.app/data/cpi-categories.csv"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          }
+        }
+      ]
+    }
+  ]
+}
