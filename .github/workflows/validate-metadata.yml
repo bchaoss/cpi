@@ -1,0 +1,43 @@
+name: Validate metadata
+
+on:
+  pull_request:
+    paths:
+      - "data/cpi-monthly.csv"
+      - "metadata/catalog.jsonld"
+      - "pages/data.html"
+      - "scripts/validate-catalog.py"
+      - "scripts/dcat_to_schemaorg.py"
+      - "scripts/check-metadata-consistency.py"
+      - ".github/workflows/validate-metadata.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "data/cpi-monthly.csv"
+      - "metadata/catalog.jsonld"
+      - "pages/data.html"
+      - "scripts/validate-catalog.py"
+      - "scripts/dcat_to_schemaorg.py"
+      - "scripts/check-metadata-consistency.py"
+      - ".github/workflows/validate-metadata.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate DCAT catalog
+        run: python scripts/validate-catalog.py
+
+      - name: Check metadata consistency
+        run: python scripts/check-metadata-consistency.py
