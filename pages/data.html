@@ -6,7 +6,68 @@
   <meta name="description" content="Explore the CPI Price Benchmark public datasets, including monthly CPI observations and the BLS CPI category hierarchy.">
   <title>Data | CPI Price Benchmark</title>
   <!-- SCHEMA_ORG_JSONLD:START -->
-  <!-- SCHEMA_ORG_JSONLD:END -->
+<script id="schema-org-dataset" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-monthly",
+      "name": "Monthly CPI-U observations",
+      "description": "Monthly, not seasonally adjusted CPI-U observations for U.S. city average, joined to BLS Relative Importance values where available. One record per CPI reference month and BLS category code. CPI values retain the BLS index scale and are not rebased by this project. Current temporal coverage: 2023-01 through 2026-08; coverage is recalculated from the published CSV during each data update.",
+      "url": "https://cpi-price-benchmark.vercel.app/pages/data.html",
+      "keywords": [
+        "Consumer Price Index",
+        "CPI-U",
+        "monthly CPI",
+        "Relative Importance",
+        "United States",
+        "Price benchmarking"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-monthly-csv",
+          "name": "Monthly CPI observations CSV",
+          "description": "CSV distribution with one row per month_date and category_code.",
+          "contentUrl": "https://cpi-price-benchmark.vercel.app/data/cpi-monthly.csv",
+          "encodingFormat": "text/csv"
+        }
+      ],
+      "dateModified": "2026-12-21T14:18:04Z",
+      "temporalCoverage": "2023-01-01/2026-11-01"
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-categories",
+      "name": "CPI category hierarchy",
+      "description": "The BLS CPI item aggregation hierarchy, with one record per category code and its available ancestor category codes and names. Use it to interpret category_code values in the monthly CPI observations.",
+      "url": "https://cpi-price-benchmark.vercel.app/pages/data.html",
+      "keywords": [
+        "CPI categories",
+        "BLS item codes",
+        "CPI classification",
+        "category hierarchy"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-categories-csv",
+          "name": "CPI category hierarchy CSV",
+          "description": "CSV distribution with one row per category_code.",
+          "contentUrl": "https://cpi-price-benchmark.vercel.app/data/cpi-categories.csv",
+          "encodingFormat": "text/csv"
+        }
+      ]
+    }
+  ],
+  "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld",
+  "name": "CPI Price Benchmark dataset catalog",
+  "description": "A catalog of curated CPI datasets published for statistical reference and Price benchmarking. The monthly CPI dataset is refreshed by a scheduled GitHub Actions workflow after the BLS release window; dcterms:modified records the most recent data-file update."
+}
+</script>
+<!-- SCHEMA_ORG_JSONLD:END -->
 </head>
 <body>
   <h1>CPI datasets</h1>
