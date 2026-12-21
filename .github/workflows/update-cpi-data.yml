@@ -1,0 +1,48 @@
+name: Update CPI data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dbt
+        run: pip install dbt-duckdb
+
+      - name: Download BLS source files
+        run: bash scripts/update-data-source-files.sh
+
+      - name: Configure dbt
+        run: cp dbt/profiles.yml.example dbt/profiles.yml
+
+      - name: Install dbt packages
+        working-directory: dbt
+        run: dbt deps --profiles-dir .
+
+      - name: Build and publish data
+        working-directory: dbt
+        run: |
+          dbt build --profiles-dir .
+          dbt run-operation publish_data --profiles-dir .
+
+      - name: Commit updated CSV files
+        run: |
+          git add data/cpi-monthly.csv data/cpi-categories.csv
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: Update CPI data"
+          git push
