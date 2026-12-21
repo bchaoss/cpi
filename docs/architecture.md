@@ -20,7 +20,9 @@ Published files must have documented schemas, units, time coverage, update caden
 
 ### Metadata
 
-Use dbt YAML and dbt artifacts as the internal metadata foundation. The public catalog at `metadata/catalog.jsonld` uses the W3C DCAT vocabulary in JSON-LD to describe the two published datasets and their CSV distributions. It provides public dataset identifiers, descriptions, landing pages, media types, formats, and download URLs. Field-level semantics remain in `dbt/models/schema.yml`; publication-specific metadata belongs in the catalog. Keep the catalog synchronized with the actual files and the public data contract.
+Use dbt YAML and dbt artifacts as the internal metadata foundation. The public catalog at `metadata/catalog.jsonld` uses the W3C DCAT vocabulary in JSON-LD to describe the two published datasets and their CSV distributions. It provides public dataset identifiers, descriptions, temporal coverage, landing pages, media types, and download URLs. Field-level semantics remain in `dbt/models/schema.yml`; publication-specific metadata belongs in the catalog.
+
+The script `scripts/validate-catalog.py` derives the monthly temporal coverage from `cpi-monthly.csv`, updates `dcterms:modified` only when a distribution file changes, and validates that all catalog URLs pointing to this site resolve to files in the repository. The data update workflow runs this validation after publishing the CSVs and commits the catalog together with changed data files.
 
 Schema.org Dataset JSON-LD is not currently duplicated into HTML pages. Add it only if a concrete search-discovery need justifies maintaining a second public representation.
 
@@ -34,7 +36,7 @@ The current access mechanism is static HTTPS files, metadata, and documentation.
 
 ## Repository boundaries
 
-`dbt/` owns data transformation and validation. `data/` contains committed generated public outputs. `metadata/catalog.jsonld` describes the published datasets and their public CSV distributions. `docs/` contains maintained technical and methodological documentation. `pages/` contains plain HTML discovery pages. The root `index.html` is the static site entry point. `llms.txt` is a supplementary agent-oriented navigation file.
+`dbt/` owns data transformation and validation. `data/` contains committed generated public outputs. `metadata/catalog.jsonld` describes the published datasets and their public CSV distributions. `scripts/validate-catalog.py` validates catalog references and refreshes release metadata. `docs/` contains maintained technical and methodological documentation. `pages/` contains plain HTML discovery pages. The root `index.html` is the static site entry point. `llms.txt` is a supplementary agent-oriented navigation file.
 
 The legacy `frontend/` directory is transitional. Do not extend it as part of the target architecture. Remove it only after confirming that required data logic, definitions, and content have been preserved elsewhere.
 
@@ -43,9 +45,9 @@ The legacy `frontend/` directory is transitional. Do not extend it as part of th
 1. Acquire the authoritative BLS source files.
 2. Run dbt models and tests using DuckDB.
 3. Export approved models to public data files.
-4. Keep the DCAT catalog synchronized with the published files and their actual schemas.
-5. Publish files, catalog metadata, and HTML documentation together.
-6. Verify file URLs, schemas, metadata references, and freshness.
+4. Derive temporal coverage and refresh modification timestamps when the published files change.
+5. Validate all local paths referenced by the DCAT catalog.
+6. Publish changed files, catalog metadata, and HTML documentation together.
 
 The data pipeline and static-site publication should be independently testable. A successful HTML deployment must not be treated as evidence that a data release is valid.
 
