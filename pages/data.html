@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the CPI Price Benchmark public datasets, including monthly CPI observations and the BLS CPI category hierarchy.">
+  <title>Data | CPI Price Benchmark</title>
+</head>
+<body>
+  <h1>CPI datasets</h1>
+  <p>CPI Price Benchmark publishes curated monthly CPI-U observations and the corresponding BLS category hierarchy as downloadable static data files.</p>
+  <h2>Monthly CPI observations</h2>
+  <p>One row per CPI reference month and category code. The dataset combines the CPI index value with the BLS Relative Importance value for the same category and month. CPI values retain the BLS index scale and are not rebased by this project.</p>
+  <p><a href="../data/cpi-monthly.csv">Download cpi-monthly.csv</a> (10,464 observations; 2023-01 through 2026-08).</p>
+  <h2>CPI category hierarchy</h2>
+  <p>One row per unique CPI category code, with category names and ancestor codes and names. Use this dataset to interpret category codes in the monthly observations.</p>
+  <p><a href="../data/cpi-categories.csv">Download cpi-categories.csv</a> (290 category records).</p>
+  <h2>Data documentation</h2>
+  <p>Field definitions are maintained in the <a href="../dbt/models/schema.yml">dbt model YAML</a> and summarized in the <a href="../data/README.md">published data directory documentation</a>. See the <a href="../docs/data-contract.md">public data contract</a> for schemas, grain, and missing-value conventions.</p>
+  <p>The CSV files are committed generated outputs. They are updated only when the data pipeline is run and a new release is committed; there is no scheduled refresh yet.</p>
+  <p><a href="/">CPI Price Benchmark</a></p>
+</body>
+</html>

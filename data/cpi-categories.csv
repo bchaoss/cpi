@@ -1,0 +1,291 @@
+category1_code,category1_name,category2_code,category2_name,category3_code,category3_name,category4_code,category4_name,category_code
+SA0,All Items,SAA,Apparel,SEAA,Men's apparel,SEAA01,"Men's suits, sport coats, and outerwear",SEAA01
+SA0,All Items,SAA,Apparel,SEAA,Men's apparel,SEAA02,Men's furnishings,SEAA02
+SA0,All Items,SAA,Apparel,SEAA,Men's apparel,SEAA03,Men's shirts and sweaters,SEAA03
+SA0,All Items,SAA,Apparel,SEAA,Men's apparel,SEAA04,Men's pants and shorts,SEAA04
+SA0,All Items,SAA,Apparel,SEAA,Men's apparel,SEAA09,Unsampled men's apparel,SEAA09
+SA0,All Items,SAA,Apparel,SEAA,Men's apparel,,,SEAA
+SA0,All Items,SAA,Apparel,SEAB,Boys' apparel,SEAB01,Boys' apparel,SEAB01
+SA0,All Items,SAA,Apparel,SEAB,Boys' apparel,SEAB09,Unsampled boys' apparel,SEAB09
+SA0,All Items,SAA,Apparel,SEAB,Boys' apparel,,,SEAB
+SA0,All Items,SAA,Apparel,SEAC,Women's apparel,SEAC01,Women's outerwear,SEAC01
+SA0,All Items,SAA,Apparel,SEAC,Women's apparel,SEAC02,Women's dresses,SEAC02
+SA0,All Items,SAA,Apparel,SEAC,Women's apparel,SEAC03,Women's suits and separates,SEAC03
+SA0,All Items,SAA,Apparel,SEAC,Women's apparel,SEAC04,"Women's underwear, nightwear, sportswear and accessories",SEAC04
+SA0,All Items,SAA,Apparel,SEAC,Women's apparel,SEAC09,Unsampled women's apparel,SEAC09
+SA0,All Items,SAA,Apparel,SEAC,Women's apparel,,,SEAC
+SA0,All Items,SAA,Apparel,SEAD,Girls' apparel,SEAD01,Girls' apparel,SEAD01
+SA0,All Items,SAA,Apparel,SEAD,Girls' apparel,SEAD09,Unsampled girls' apparel,SEAD09
+SA0,All Items,SAA,Apparel,SEAD,Girls' apparel,,,SEAD
+SA0,All Items,SAA,Apparel,SEAE,Footwear,SEAE01,Men's footwear,SEAE01
+SA0,All Items,SAA,Apparel,SEAE,Footwear,SEAE02,Boys' and girls' footwear,SEAE02
+SA0,All Items,SAA,Apparel,SEAE,Footwear,SEAE03,Women's footwear,SEAE03
+SA0,All Items,SAA,Apparel,SEAE,Footwear,,,SEAE
+SA0,All Items,SAA,Apparel,SEAF,Infants' and toddlers' apparel,SEAF01,Infants' and toddlers' apparel,SEAF01
+SA0,All Items,SAA,Apparel,SEAF,Infants' and toddlers' apparel,,,SEAF
+SA0,All Items,SAA,Apparel,SEAG,Jewelry and watches,SEAG01,Watches,SEAG01
+SA0,All Items,SAA,Apparel,SEAG,Jewelry and watches,SEAG02,Jewelry,SEAG02
+SA0,All Items,SAA,Apparel,SEAG,Jewelry and watches,,,SEAG
+SA0,All Items,SAA,Apparel,,,,,SAA
+SA0,All Items,SAE,Education and communication,SEEA,Educational books and supplies,SEEA01,Educational books and supplies,SEEA01
+SA0,All Items,SAE,Education and communication,SEEA,Educational books and supplies,SEEA09,Unsampled educational books and supplies,SEEA09
+SA0,All Items,SAE,Education and communication,SEEA,Educational books and supplies,,,SEEA
+SA0,All Items,SAE,Education and communication,SEEB,"Tuition, other school fees, and childcare",SEEB01,College tuition and fees,SEEB01
+SA0,All Items,SAE,Education and communication,SEEB,"Tuition, other school fees, and childcare",SEEB02,Elementary and high school tuition and fees,SEEB02
+SA0,All Items,SAE,Education and communication,SEEB,"Tuition, other school fees, and childcare",SEEB03,Child care and nursery school,SEEB03
+SA0,All Items,SAE,Education and communication,SEEB,"Tuition, other school fees, and childcare",SEEB04,Technical and business school tuition and fees,SEEB04
+SA0,All Items,SAE,Education and communication,SEEB,"Tuition, other school fees, and childcare",SEEB09,"Unsampled tuition, other school fees, and childcare",SEEB09
+SA0,All Items,SAE,Education and communication,SEEB,"Tuition, other school fees, and childcare",,,SEEB
+SA0,All Items,SAE,Education and communication,SEEC,Postage and delivery services,SEEC01,Postage,SEEC01
+SA0,All Items,SAE,Education and communication,SEEC,Postage and delivery services,SEEC02,Delivery services,SEEC02
+SA0,All Items,SAE,Education and communication,SEEC,Postage and delivery services,,,SEEC
+SA0,All Items,SAE,Education and communication,SEED,Telephone services,SEED03,Wireless telephone services,SEED03
+SA0,All Items,SAE,Education and communication,SEED,Telephone services,SEED04,Land-line telephone services,SEED04
+SA0,All Items,SAE,Education and communication,SEED,Telephone services,,,SEED
+SA0,All Items,SAE,Education and communication,SEEE,"Information technology, hardware and services",SEEE01,Personal computers and peripheral equipment,SEEE01
+SA0,All Items,SAE,Education and communication,SEEE,"Information technology, hardware and services",SEEE02,Computer software and accessories,SEEE02
+SA0,All Items,SAE,Education and communication,SEEE,"Information technology, hardware and services",SEEE03,Internet services and electronic information providers,SEEE03
+SA0,All Items,SAE,Education and communication,SEEE,"Information technology, hardware and services",SEEE04,"Telephone hardware, calculators, and other consumer information items",SEEE04
+SA0,All Items,SAE,Education and communication,SEEE,"Information technology, hardware and services",SEEE09,Unsampled information and information processing,SEEE09
+SA0,All Items,SAE,Education and communication,SEEE,"Information technology, hardware and services",,,SEEE
+SA0,All Items,SAE,Education and communication,,,,,SAE
+SA0,All Items,SAF,Food and beverages,SEFA,Cereals and cereal products,SEFA01,Flour and prepared flour mixes,SEFA01
+SA0,All Items,SAF,Food and beverages,SEFA,Cereals and cereal products,SEFA02,Breakfast cereal,SEFA02
+SA0,All Items,SAF,Food and beverages,SEFA,Cereals and cereal products,SEFA03,"Rice, pasta, cornmeal",SEFA03
+SA0,All Items,SAF,Food and beverages,SEFA,Cereals and cereal products,,,SEFA
+SA0,All Items,SAF,Food and beverages,SEFB,Bakery products,SEFB01,Bread,SEFB01
+SA0,All Items,SAF,Food and beverages,SEFB,Bakery products,SEFB02,"Fresh biscuits, rolls, muffins",SEFB02
+SA0,All Items,SAF,Food and beverages,SEFB,Bakery products,SEFB03,"Cakes, cupcakes, and cookies",SEFB03
+SA0,All Items,SAF,Food and beverages,SEFB,Bakery products,SEFB04,Other bakery products,SEFB04
+SA0,All Items,SAF,Food and beverages,SEFB,Bakery products,,,SEFB
+SA0,All Items,SAF,Food and beverages,SEFC,Beef and veal,SEFC01,Uncooked ground beef,SEFC01
+SA0,All Items,SAF,Food and beverages,SEFC,Beef and veal,SEFC02,Uncooked beef roasts,SEFC02
+SA0,All Items,SAF,Food and beverages,SEFC,Beef and veal,SEFC03,Uncooked beef steaks,SEFC03
+SA0,All Items,SAF,Food and beverages,SEFC,Beef and veal,SEFC04,Uncooked other beef and veal,SEFC04
+SA0,All Items,SAF,Food and beverages,SEFC,Beef and veal,,,SEFC
+SA0,All Items,SAF,Food and beverages,SEFD,Pork,SEFD01,"Bacon, breakfast sausage, and related products",SEFD01
+SA0,All Items,SAF,Food and beverages,SEFD,Pork,SEFD02,Ham,SEFD02
+SA0,All Items,SAF,Food and beverages,SEFD,Pork,SEFD03,Pork chops,SEFD03
+SA0,All Items,SAF,Food and beverages,SEFD,Pork,SEFD04,Other pork including roasts and picnics,SEFD04
+SA0,All Items,SAF,Food and beverages,SEFD,Pork,,,SEFD
+SA0,All Items,SAF,Food and beverages,SEFE,Other meats,SEFE01,Other meats,SEFE01
+SA0,All Items,SAF,Food and beverages,SEFE,Other meats,,,SEFE
+SA0,All Items,SAF,Food and beverages,SEFF,Poultry,SEFF01,Chicken,SEFF01
+SA0,All Items,SAF,Food and beverages,SEFF,Poultry,SEFF02,Other poultry including turkey,SEFF02
+SA0,All Items,SAF,Food and beverages,SEFF,Poultry,,,SEFF
+SA0,All Items,SAF,Food and beverages,SEFG,Fish and seafood,SEFG01,Fresh fish and seafood,SEFG01
+SA0,All Items,SAF,Food and beverages,SEFG,Fish and seafood,SEFG02,Processed fish and seafood,SEFG02
+SA0,All Items,SAF,Food and beverages,SEFG,Fish and seafood,,,SEFG
+SA0,All Items,SAF,Food and beverages,SEFH,Eggs,SEFH01,Eggs,SEFH01
+SA0,All Items,SAF,Food and beverages,SEFH,Eggs,,,SEFH
+SA0,All Items,SAF,Food and beverages,SEFJ,Dairy and related products,SEFJ01,Milk,SEFJ01
+SA0,All Items,SAF,Food and beverages,SEFJ,Dairy and related products,SEFJ02,Cheese and related products,SEFJ02
+SA0,All Items,SAF,Food and beverages,SEFJ,Dairy and related products,SEFJ03,Ice cream and related products,SEFJ03
+SA0,All Items,SAF,Food and beverages,SEFJ,Dairy and related products,SEFJ04,Other dairy and related products,SEFJ04
+SA0,All Items,SAF,Food and beverages,SEFJ,Dairy and related products,,,SEFJ
+SA0,All Items,SAF,Food and beverages,SEFK,Fresh fruits,SEFK01,Apples,SEFK01
+SA0,All Items,SAF,Food and beverages,SEFK,Fresh fruits,SEFK02,Bananas,SEFK02
+SA0,All Items,SAF,Food and beverages,SEFK,Fresh fruits,SEFK03,Citrus fruits,SEFK03
+SA0,All Items,SAF,Food and beverages,SEFK,Fresh fruits,SEFK04,Other fresh fruits,SEFK04
+SA0,All Items,SAF,Food and beverages,SEFK,Fresh fruits,,,SEFK
+SA0,All Items,SAF,Food and beverages,SEFL,Fresh vegetables,SEFL01,Potatoes,SEFL01
+SA0,All Items,SAF,Food and beverages,SEFL,Fresh vegetables,SEFL02,Lettuce,SEFL02
+SA0,All Items,SAF,Food and beverages,SEFL,Fresh vegetables,SEFL03,Tomatoes,SEFL03
+SA0,All Items,SAF,Food and beverages,SEFL,Fresh vegetables,SEFL04,Other fresh vegetables,SEFL04
+SA0,All Items,SAF,Food and beverages,SEFL,Fresh vegetables,,,SEFL
+SA0,All Items,SAF,Food and beverages,SEFM,Processed fruits and vegetables,SEFM01,Canned fruits and vegetables,SEFM01
+SA0,All Items,SAF,Food and beverages,SEFM,Processed fruits and vegetables,SEFM02,Frozen fruits and vegetables,SEFM02
+SA0,All Items,SAF,Food and beverages,SEFM,Processed fruits and vegetables,SEFM03,Other processed fruits and vegetables including dried,SEFM03
+SA0,All Items,SAF,Food and beverages,SEFM,Processed fruits and vegetables,,,SEFM
+SA0,All Items,SAF,Food and beverages,SEFN,Juices and nonalcoholic drinks,SEFN01,Carbonated drinks,SEFN01
+SA0,All Items,SAF,Food and beverages,SEFN,Juices and nonalcoholic drinks,SEFN02,Frozen noncarbonated juices and drinks,SEFN02
+SA0,All Items,SAF,Food and beverages,SEFN,Juices and nonalcoholic drinks,SEFN03,Nonfrozen noncarbonated juices and drinks,SEFN03
+SA0,All Items,SAF,Food and beverages,SEFN,Juices and nonalcoholic drinks,,,SEFN
+SA0,All Items,SAF,Food and beverages,SEFP,Beverage materials including coffee and tea,SEFP01,Coffee,SEFP01
+SA0,All Items,SAF,Food and beverages,SEFP,Beverage materials including coffee and tea,SEFP02,Other beverage materials including tea,SEFP02
+SA0,All Items,SAF,Food and beverages,SEFP,Beverage materials including coffee and tea,,,SEFP
+SA0,All Items,SAF,Food and beverages,SEFR,Sugar and sweets,SEFR01,Sugar and artificial sweeteners,SEFR01
+SA0,All Items,SAF,Food and beverages,SEFR,Sugar and sweets,SEFR02,Candy and chewing gum,SEFR02
+SA0,All Items,SAF,Food and beverages,SEFR,Sugar and sweets,SEFR03,Other sweets,SEFR03
+SA0,All Items,SAF,Food and beverages,SEFR,Sugar and sweets,,,SEFR
+SA0,All Items,SAF,Food and beverages,SEFS,Fats and oils,SEFS01,Butter and margarine,SEFS01
+SA0,All Items,SAF,Food and beverages,SEFS,Fats and oils,SEFS02,Salad dressing,SEFS02
+SA0,All Items,SAF,Food and beverages,SEFS,Fats and oils,SEFS03,Other fats and oils including peanut butter,SEFS03
+SA0,All Items,SAF,Food and beverages,SEFS,Fats and oils,,,SEFS
+SA0,All Items,SAF,Food and beverages,SEFT,Other foods,SEFT01,Soups,SEFT01
+SA0,All Items,SAF,Food and beverages,SEFT,Other foods,SEFT02,Frozen and freeze dried prepared foods,SEFT02
+SA0,All Items,SAF,Food and beverages,SEFT,Other foods,SEFT03,Snacks,SEFT03
+SA0,All Items,SAF,Food and beverages,SEFT,Other foods,SEFT04,"Spices, seasonings, condiments, sauces",SEFT04
+SA0,All Items,SAF,Food and beverages,SEFT,Other foods,SEFT05,Baby food,SEFT05
+SA0,All Items,SAF,Food and beverages,SEFT,Other foods,SEFT06,Other miscellaneous foods,SEFT06
+SA0,All Items,SAF,Food and beverages,SEFT,Other foods,,,SEFT
+SA0,All Items,SAF,Food and beverages,SEFV,Food away from home,SEFV01,Full service meals and snacks,SEFV01
+SA0,All Items,SAF,Food and beverages,SEFV,Food away from home,SEFV02,Limited service meals and snacks,SEFV02
+SA0,All Items,SAF,Food and beverages,SEFV,Food away from home,SEFV03,Food at employee sites and schools,SEFV03
+SA0,All Items,SAF,Food and beverages,SEFV,Food away from home,SEFV04,Food from vending machines and mobile vendors,SEFV04
+SA0,All Items,SAF,Food and beverages,SEFV,Food away from home,SEFV05,Other food away from home,SEFV05
+SA0,All Items,SAF,Food and beverages,SEFV,Food away from home,,,SEFV
+SA0,All Items,SAF,Food and beverages,SEFW,Alcoholic beverages at home,SEFW01,"Beer, ale, and other malt beverages at home",SEFW01
+SA0,All Items,SAF,Food and beverages,SEFW,Alcoholic beverages at home,SEFW02,Distilled spirits at home,SEFW02
+SA0,All Items,SAF,Food and beverages,SEFW,Alcoholic beverages at home,SEFW03,Wine at home,SEFW03
+SA0,All Items,SAF,Food and beverages,SEFW,Alcoholic beverages at home,,,SEFW
+SA0,All Items,SAF,Food and beverages,SEFX,Alcoholic beverages away from home,SEFX01,Alcoholic beverages away from home,SEFX01
+SA0,All Items,SAF,Food and beverages,SEFX,Alcoholic beverages away from home,,,SEFX
+SA0,All Items,SAF,Food and beverages,,,,,SAF
+SA0,All Items,SAG,Other goods and services,SEGA,Tobacco and smoking products,SEGA01,Cigarettes,SEGA01
+SA0,All Items,SAG,Other goods and services,SEGA,Tobacco and smoking products,SEGA02,Tobacco products other than cigarettes,SEGA02
+SA0,All Items,SAG,Other goods and services,SEGA,Tobacco and smoking products,SEGA09,Unsampled tobacco and smoking products,SEGA09
+SA0,All Items,SAG,Other goods and services,SEGA,Tobacco and smoking products,,,SEGA
+SA0,All Items,SAG,Other goods and services,SEGB,Personal care products,SEGB01,"Hair, dental, shaving, and miscellaneous personal care products",SEGB01
+SA0,All Items,SAG,Other goods and services,SEGB,Personal care products,SEGB02,"Cosmetics, perfume, bath, nail preparations and implements",SEGB02
+SA0,All Items,SAG,Other goods and services,SEGB,Personal care products,SEGB09,Unsampled personal care products,SEGB09
+SA0,All Items,SAG,Other goods and services,SEGB,Personal care products,,,SEGB
+SA0,All Items,SAG,Other goods and services,SEGC,Personal care services,SEGC01,Haircuts and other personal care services,SEGC01
+SA0,All Items,SAG,Other goods and services,SEGC,Personal care services,,,SEGC
+SA0,All Items,SAG,Other goods and services,SEGD,Miscellaneous personal services,SEGD01,Legal services,SEGD01
+SA0,All Items,SAG,Other goods and services,SEGD,Miscellaneous personal services,SEGD02,Funeral expenses,SEGD02
+SA0,All Items,SAG,Other goods and services,SEGD,Miscellaneous personal services,SEGD03,Laundry and dry cleaning services,SEGD03
+SA0,All Items,SAG,Other goods and services,SEGD,Miscellaneous personal services,SEGD04,Apparel services other than laundry and dry cleaning,SEGD04
+SA0,All Items,SAG,Other goods and services,SEGD,Miscellaneous personal services,SEGD05,Financial services,SEGD05
+SA0,All Items,SAG,Other goods and services,SEGD,Miscellaneous personal services,SEGD09,Unsampled items,SEGD09
+SA0,All Items,SAG,Other goods and services,SEGD,Miscellaneous personal services,,,SEGD
+SA0,All Items,SAG,Other goods and services,SEGE,Miscellaneous personal goods,SEGE01,Miscellaneous personal goods,SEGE01
+SA0,All Items,SAG,Other goods and services,SEGE,Miscellaneous personal goods,,,SEGE
+SA0,All Items,SAG,Other goods and services,,,,,SAG
+SA0,All Items,SAH,Housing,SEHA,Rent of primary residence,SEHA01,Rent of primary residence,SEHA01
+SA0,All Items,SAH,Housing,SEHA,Rent of primary residence,,,SEHA
+SA0,All Items,SAH,Housing,SEHB,Lodging away from home,SEHB01,"Housing at school, excluding board",SEHB01
+SA0,All Items,SAH,Housing,SEHB,Lodging away from home,SEHB02,Other lodging away from home including hotels and motels,SEHB02
+SA0,All Items,SAH,Housing,SEHB,Lodging away from home,,,SEHB
+SA0,All Items,SAH,Housing,SEHC,Owners' equivalent rent of residences,SEHC01,Owners' equivalent rent of primary residence,SEHC01
+SA0,All Items,SAH,Housing,SEHC,Owners' equivalent rent of residences,SEHC09,Unsampled owners' equivalent rent of secondary residences,SEHC09
+SA0,All Items,SAH,Housing,SEHC,Owners' equivalent rent of residences,,,SEHC
+SA0,All Items,SAH,Housing,SEHD,Tenants' and household insurance,SEHD01,Tenants' and household insurance,SEHD01
+SA0,All Items,SAH,Housing,SEHD,Tenants' and household insurance,,,SEHD
+SA0,All Items,SAH,Housing,SEHE,Fuel oil and other fuels,SEHE01,Fuel oil,SEHE01
+SA0,All Items,SAH,Housing,SEHE,Fuel oil and other fuels,SEHE02,"Propane, kerosene, and firewood",SEHE02
+SA0,All Items,SAH,Housing,SEHE,Fuel oil and other fuels,,,SEHE
+SA0,All Items,SAH,Housing,SEHF,Gas (piped) and electricity,SEHF01,Electricity,SEHF01
+SA0,All Items,SAH,Housing,SEHF,Gas (piped) and electricity,SEHF02,Utility (piped) gas service,SEHF02
+SA0,All Items,SAH,Housing,SEHF,Gas (piped) and electricity,,,SEHF
+SA0,All Items,SAH,Housing,SEHG,Water and sewer and trash collection services,SEHG01,Water and sewerage maintenance,SEHG01
+SA0,All Items,SAH,Housing,SEHG,Water and sewer and trash collection services,SEHG02,Garbage and trash collection,SEHG02
+SA0,All Items,SAH,Housing,SEHG,Water and sewer and trash collection services,,,SEHG
+SA0,All Items,SAH,Housing,SEHH,Window and floor coverings and other linens,SEHH01,Floor coverings,SEHH01
+SA0,All Items,SAH,Housing,SEHH,Window and floor coverings and other linens,SEHH02,Window coverings,SEHH02
+SA0,All Items,SAH,Housing,SEHH,Window and floor coverings and other linens,SEHH03,Other linens,SEHH03
+SA0,All Items,SAH,Housing,SEHH,Window and floor coverings and other linens,,,SEHH
+SA0,All Items,SAH,Housing,SEHJ,Furniture and bedding,SEHJ01,Bedroom furniture,SEHJ01
+SA0,All Items,SAH,Housing,SEHJ,Furniture and bedding,SEHJ02,"Living room, kitchen, and dining room furniture",SEHJ02
+SA0,All Items,SAH,Housing,SEHJ,Furniture and bedding,SEHJ03,Other furniture,SEHJ03
+SA0,All Items,SAH,Housing,SEHJ,Furniture and bedding,SEHJ09,Unsampled furniture,SEHJ09
+SA0,All Items,SAH,Housing,SEHJ,Furniture and bedding,,,SEHJ
+SA0,All Items,SAH,Housing,SEHK,Appliances,SEHK01,Major appliances,SEHK01
+SA0,All Items,SAH,Housing,SEHK,Appliances,SEHK02,Other appliances,SEHK02
+SA0,All Items,SAH,Housing,SEHK,Appliances,SEHK09,Unsampled appliances,SEHK09
+SA0,All Items,SAH,Housing,SEHK,Appliances,,,SEHK
+SA0,All Items,SAH,Housing,SEHL,Other household equipment and furnishings,SEHL01,"Clocks, lamps, and decorator items",SEHL01
+SA0,All Items,SAH,Housing,SEHL,Other household equipment and furnishings,SEHL02,Indoor plants and flowers,SEHL02
+SA0,All Items,SAH,Housing,SEHL,Other household equipment and furnishings,SEHL03,Dishes and flatware,SEHL03
+SA0,All Items,SAH,Housing,SEHL,Other household equipment and furnishings,SEHL04,Nonelectric cookware and tableware,SEHL04
+SA0,All Items,SAH,Housing,SEHL,Other household equipment and furnishings,,,SEHL
+SA0,All Items,SAH,Housing,SEHM,"Tools, hardware, outdoor equipment and supplies",SEHM01,"Tools, hardware and supplies",SEHM01
+SA0,All Items,SAH,Housing,SEHM,"Tools, hardware, outdoor equipment and supplies",SEHM02,Outdoor equipment and supplies,SEHM02
+SA0,All Items,SAH,Housing,SEHM,"Tools, hardware, outdoor equipment and supplies",SEHM09,"Unsampled tools, hardware, outdoor equipment and supplies",SEHM09
+SA0,All Items,SAH,Housing,SEHM,"Tools, hardware, outdoor equipment and supplies",,,SEHM
+SA0,All Items,SAH,Housing,SEHN,Housekeeping supplies,SEHN01,Household cleaning products,SEHN01
+SA0,All Items,SAH,Housing,SEHN,Housekeeping supplies,SEHN02,Household paper products,SEHN02
+SA0,All Items,SAH,Housing,SEHN,Housekeeping supplies,SEHN03,Miscellaneous household products,SEHN03
+SA0,All Items,SAH,Housing,SEHN,Housekeeping supplies,,,SEHN
+SA0,All Items,SAH,Housing,SEHP,Household operations,SEHP01,Domestic services,SEHP01
+SA0,All Items,SAH,Housing,SEHP,Household operations,SEHP02,Gardening and lawncare services,SEHP02
+SA0,All Items,SAH,Housing,SEHP,Household operations,SEHP03,"Moving, storage, freight expense",SEHP03
+SA0,All Items,SAH,Housing,SEHP,Household operations,SEHP04,Repair of household items,SEHP04
+SA0,All Items,SAH,Housing,SEHP,Household operations,SEHP09,Unsampled household operations,SEHP09
+SA0,All Items,SAH,Housing,SEHP,Household operations,,,SEHP
+SA0,All Items,SAH,Housing,,,,,SAH
+SA0,All Items,SAM,Medical care,SEMC,Professional services,SEMC01,Physicians' services,SEMC01
+SA0,All Items,SAM,Medical care,SEMC,Professional services,SEMC02,Dental services,SEMC02
+SA0,All Items,SAM,Medical care,SEMC,Professional services,SEMC03,Eyeglasses and eye care,SEMC03
+SA0,All Items,SAM,Medical care,SEMC,Professional services,SEMC04,Services by other medical professionals,SEMC04
+SA0,All Items,SAM,Medical care,SEMC,Professional services,,,SEMC
+SA0,All Items,SAM,Medical care,SEMD,Hospital and related services,SEMD01,Hospital services,SEMD01
+SA0,All Items,SAM,Medical care,SEMD,Hospital and related services,SEMD02,Nursing homes and adult day services,SEMD02
+SA0,All Items,SAM,Medical care,SEMD,Hospital and related services,SEMD03,Care of invalids and elderly at home,SEMD03
+SA0,All Items,SAM,Medical care,SEMD,Hospital and related services,,,SEMD
+SA0,All Items,SAM,Medical care,SEME,Health insurance,SEME01,Commercial health insurance - retained earnings,SEME01
+SA0,All Items,SAM,Medical care,SEME,Health insurance,SEME02,BCBS - retained earnings,SEME02
+SA0,All Items,SAM,Medical care,SEME,Health insurance,SEME03,Health maintenance plans - retained earnings,SEME03
+SA0,All Items,SAM,Medical care,SEME,Health insurance,SEME04,Medicare and other health insurance - retained earnings,SEME04
+SA0,All Items,SAM,Medical care,SEME,Health insurance,,,SEME
+SA0,All Items,SAM,Medical care,SEMF,Medicinal drugs,SEMF01,Prescription drugs,SEMF01
+SA0,All Items,SAM,Medical care,SEMF,Medicinal drugs,SEMF02,Nonprescription drugs,SEMF02
+SA0,All Items,SAM,Medical care,SEMF,Medicinal drugs,,,SEMF
+SA0,All Items,SAM,Medical care,SEMG,Medical equipment and supplies,SEMG01,Medical equipment and supplies,SEMG01
+SA0,All Items,SAM,Medical care,SEMG,Medical equipment and supplies,SEMG09,Unsampled rent or repair of medical equipment,SEMG09
+SA0,All Items,SAM,Medical care,SEMG,Medical equipment and supplies,,,SEMG
+SA0,All Items,SAM,Medical care,,,,,SAM
+SA0,All Items,SAR,Recreation,SERA,Video and audio,SERA01,Televisions,SERA01
+SA0,All Items,SAR,Recreation,SERA,Video and audio,SERA02,Cable and satellite television and radio service,SERA02
+SA0,All Items,SAR,Recreation,SERA,Video and audio,SERA03,Other video equipment,SERA03
+SA0,All Items,SAR,Recreation,SERA,Video and audio,SERA04,"Video cassettes, discs, and other media including rental",SERA04
+SA0,All Items,SAR,Recreation,SERA,Video and audio,SERA05,Audio equipment,SERA05
+SA0,All Items,SAR,Recreation,SERA,Video and audio,SERA06,"Audio discs, tapes and other media",SERA06
+SA0,All Items,SAR,Recreation,SERA,Video and audio,SERA09,Unsampled video and audio,SERA09
+SA0,All Items,SAR,Recreation,SERA,Video and audio,,,SERA
+SA0,All Items,SAR,Recreation,SERB,"Pets, pet products and services",SERB01,Pets and pet products,SERB01
+SA0,All Items,SAR,Recreation,SERB,"Pets, pet products and services",SERB02,Pet services including veterinary,SERB02
+SA0,All Items,SAR,Recreation,SERB,"Pets, pet products and services",,,SERB
+SA0,All Items,SAR,Recreation,SERC,Sporting goods,SERC01,Sports vehicles including bicycles,SERC01
+SA0,All Items,SAR,Recreation,SERC,Sporting goods,SERC02,Sports equipment,SERC02
+SA0,All Items,SAR,Recreation,SERC,Sporting goods,SERC09,Unsampled sporting goods,SERC09
+SA0,All Items,SAR,Recreation,SERC,Sporting goods,,,SERC
+SA0,All Items,SAR,Recreation,SERD,Photography,SERD01,Photographic equipment and supplies,SERD01
+SA0,All Items,SAR,Recreation,SERD,Photography,SERD02,Photographers and film processing,SERD02
+SA0,All Items,SAR,Recreation,SERD,Photography,SERD09,Unsampled photography,SERD09
+SA0,All Items,SAR,Recreation,SERD,Photography,,,SERD
+SA0,All Items,SAR,Recreation,SERE,Other recreational goods,SERE01,Toys,SERE01
+SA0,All Items,SAR,Recreation,SERE,Other recreational goods,SERE02,"Sewing machines, fabric and supplies",SERE02
+SA0,All Items,SAR,Recreation,SERE,Other recreational goods,SERE03,Music instruments and accessories,SERE03
+SA0,All Items,SAR,Recreation,SERE,Other recreational goods,SERE09,Unsampled recreation commodities,SERE09
+SA0,All Items,SAR,Recreation,SERE,Other recreational goods,,,SERE
+SA0,All Items,SAR,Recreation,SERF,Recreation services,SERF01,Club dues and fees for participant sports and group exercises,SERF01
+SA0,All Items,SAR,Recreation,SERF,Recreation services,SERF02,Admissions,SERF02
+SA0,All Items,SAR,Recreation,SERF,Recreation services,SERF03,Fees for lessons or instructions,SERF03
+SA0,All Items,SAR,Recreation,SERF,Recreation services,SERF09,Unsampled recreation services,SERF09
+SA0,All Items,SAR,Recreation,SERF,Recreation services,,,SERF
+SA0,All Items,SAR,Recreation,SERG,Recreational reading materials,SERG01,Newspapers and magazines,SERG01
+SA0,All Items,SAR,Recreation,SERG,Recreational reading materials,SERG02,Recreational books,SERG02
+SA0,All Items,SAR,Recreation,SERG,Recreational reading materials,SERG09,Unsampled recreational reading materials,SERG09
+SA0,All Items,SAR,Recreation,SERG,Recreational reading materials,,,SERG
+SA0,All Items,SAR,Recreation,,,,,SAR
+SA0,All Items,SAT,Transportation,SETA,New and used motor vehicles,SETA01,New vehicles,SETA01
+SA0,All Items,SAT,Transportation,SETA,New and used motor vehicles,SETA02,Used cars and trucks,SETA02
+SA0,All Items,SAT,Transportation,SETA,New and used motor vehicles,SETA03,Leased cars and trucks,SETA03
+SA0,All Items,SAT,Transportation,SETA,New and used motor vehicles,SETA04,Car and truck rental,SETA04
+SA0,All Items,SAT,Transportation,SETA,New and used motor vehicles,SETA09,Unsampled new and used motor vehicles,SETA09
+SA0,All Items,SAT,Transportation,SETA,New and used motor vehicles,,,SETA
+SA0,All Items,SAT,Transportation,SETB,Motor fuel,SETB01,Gasoline (all types),SETB01
+SA0,All Items,SAT,Transportation,SETB,Motor fuel,SETB02,Other motor fuels,SETB02
+SA0,All Items,SAT,Transportation,SETB,Motor fuel,,,SETB
+SA0,All Items,SAT,Transportation,SETC,Motor vehicle parts and equipment,SETC01,Tires,SETC01
+SA0,All Items,SAT,Transportation,SETC,Motor vehicle parts and equipment,SETC02,Vehicle accessories other than tires,SETC02
+SA0,All Items,SAT,Transportation,SETC,Motor vehicle parts and equipment,,,SETC
+SA0,All Items,SAT,Transportation,SETD,Motor vehicle maintenance and repair,SETD01,Motor vehicle body work,SETD01
+SA0,All Items,SAT,Transportation,SETD,Motor vehicle maintenance and repair,SETD02,Motor vehicle maintenance and servicing,SETD02
+SA0,All Items,SAT,Transportation,SETD,Motor vehicle maintenance and repair,SETD03,Motor vehicle repair,SETD03
+SA0,All Items,SAT,Transportation,SETD,Motor vehicle maintenance and repair,SETD09,Unsampled service policies,SETD09
+SA0,All Items,SAT,Transportation,SETD,Motor vehicle maintenance and repair,,,SETD
+SA0,All Items,SAT,Transportation,SETE,Motor vehicle insurance,SETE01,Motor vehicle insurance,SETE01
+SA0,All Items,SAT,Transportation,SETE,Motor vehicle insurance,,,SETE
+SA0,All Items,SAT,Transportation,SETF,Motor vehicle fees,SETF01,State motor vehicle registration and license fees,SETF01
+SA0,All Items,SAT,Transportation,SETF,Motor vehicle fees,SETF03,Parking and other fees,SETF03
+SA0,All Items,SAT,Transportation,SETF,Motor vehicle fees,SETF09,Unsampled motor vehicle fees,SETF09
+SA0,All Items,SAT,Transportation,SETF,Motor vehicle fees,,,SETF
+SA0,All Items,SAT,Transportation,SETG,Public transportation,SETG01,Airline fare,SETG01
+SA0,All Items,SAT,Transportation,SETG,Public transportation,SETG02,Other intercity transportation,SETG02
+SA0,All Items,SAT,Transportation,SETG,Public transportation,SETG03,Intracity transportation,SETG03
+SA0,All Items,SAT,Transportation,SETG,Public transportation,SETG09,Unsampled public transportation,SETG09
+SA0,All Items,SAT,Transportation,SETG,Public transportation,,,SETG
+SA0,All Items,SAT,Transportation,,,,,SAT
+SA0,All Items,,,,,,,SA0

@@ -1,0 +1,60 @@
+name: Update CPI data
+
+on:
+  schedule:
+    # Run monthly after the usual BLS CPI release window (15:00 UTC on the 15th).
+    - cron: '0 15 15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cpi-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dbt
+        run: pip install dbt-duckdb
+
+      - name: Download BLS source files
+        run: bash scripts/update-data-source-files.sh
+
+      - name: Configure dbt
+        run: cp dbt/profiles.yml.example dbt/profiles.yml
+
+      - name: Install dbt packages
+        working-directory: dbt
+        run: dbt deps --profiles-dir .
+
+      - name: Build and publish data
+        working-directory: dbt
+        run: |
+          dbt build --profiles-dir .
+          dbt run-operation publish_data --profiles-dir .
+
+      - name: Commit updated CSV files
+        run: |
+          git add data/cpi-monthly.csv data/cpi-categories.csv
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          latest_month=$(awk -F, 'NR > 1 && $1 > max { max = $1 } END { print substr(max, 1, 7) }' data/cpi-monthly.csv)
+          if [ -z "$latest_month" ]; then
+            echo "Could not determine the latest CPI month."
+            exit 1
+          fi
+          git commit -m "chore: Update CPI data ($latest_month)"
+          git push

@@ -1,0 +1,327 @@
+All Items,Major Group,Expenditure Class (EC),Item Stratum,Entry Level Item (ELI),Item Title
+SA0,,,,,All Items
+,SAF,,,,Food and beverages
+,,SEFA,,,Cereals and cereal products
+,,,SEFA01,,Flour and prepared flour mixes
+,,,SEFA02,,Breakfast cereal
+,,,SEFA03,,"Rice, pasta, cornmeal"
+,,SEFB,,,Bakery products
+,,,SEFB01,,Bread
+,,,SEFB02,,"Fresh biscuits, rolls, muffins"
+,,,SEFB03,,"Cakes, cupcakes, and cookies"
+,,,SEFB04,,Other bakery products
+,,SEFC,,,Beef and veal
+,,,SEFC01,,Uncooked ground beef
+,,,SEFC02,,Uncooked beef roasts
+,,,SEFC03,,Uncooked beef steaks
+,,,SEFC04,,Uncooked other beef and veal
+,,SEFD,,,Pork
+,,,SEFD01,,"Bacon, breakfast sausage, and related products"
+,,,SEFD02,,Ham
+,,,SEFD03,,Pork chops
+,,,SEFD04,,Other pork including roasts and picnics
+,,SEFE,,,Other meats
+,,,SEFE01,,Other meats
+,,SEFF,,,Poultry
+,,,SEFF01,,Chicken
+,,,SEFF02,,Other poultry including turkey
+,,SEFG,,,Fish and seafood
+,,,SEFG01,,Fresh fish and seafood
+,,,SEFG02,,Processed fish and seafood
+,,SEFH,,,Eggs
+,,,SEFH01,,Eggs
+,,SEFJ,,,Dairy and related products
+,,,SEFJ01,,Milk
+,,,SEFJ02,,Cheese and related products
+,,,SEFJ03,,Ice cream and related products
+,,,SEFJ04,,Other dairy and related products
+,,SEFK,,,Fresh fruits
+,,,SEFK01,,Apples
+,,,SEFK02,,Bananas
+,,,SEFK03,,Citrus fruits
+,,,SEFK04,,Other fresh fruits
+,,SEFL,,,Fresh vegetables
+,,,SEFL01,,Potatoes
+,,,SEFL02,,Lettuce
+,,,SEFL03,,Tomatoes
+,,,SEFL04,,Other fresh vegetables
+,,SEFM,,,Processed fruits and vegetables
+,,,SEFM01,,Canned fruits and vegetables
+,,,SEFM02,,Frozen fruits and vegetables
+,,,SEFM03,,Other processed fruits and vegetables including dried
+,,SEFN,,,Juices and nonalcoholic drinks
+,,,SEFN01,,Carbonated drinks
+,,,SEFN02,,Frozen noncarbonated juices and drinks
+,,,SEFN03,,Nonfrozen noncarbonated juices and drinks
+,,SEFP,,,Beverage materials including coffee and tea
+,,,SEFP01,,Coffee
+,,,SEFP02,,Other beverage materials including tea
+,,SEFR,,,Sugar and sweets
+,,,SEFR01,,Sugar and artificial sweeteners
+,,,SEFR02,,Candy and chewing gum
+,,,SEFR03,,Other sweets
+,,SEFS,,,Fats and oils
+,,,SEFS01,,Butter and margarine
+,,,SEFS02,,Salad dressing
+,,,SEFS03,,Other fats and oils including peanut butter
+,,SEFT,,,Other foods
+,,,SEFT01,,Soups
+,,,SEFT02,,Frozen and freeze dried prepared foods
+,,,SEFT03,,Snacks
+,,,SEFT04,,"Spices, seasonings, condiments, sauces"
+,,,SEFT05,,Baby food
+,,,SEFT06,,Other miscellaneous foods
+,,SEFV,,,Food away from home
+,,,SEFV01,,Full service meals and snacks
+,,,SEFV02,,Limited service meals and snacks
+,,,SEFV03,,Food at employee sites and schools
+,,,SEFV04,,Food from vending machines and mobile vendors
+,,,SEFV05,,Other food away from home
+,,SEFW,,,Alcoholic beverages at home
+,,,SEFW01,,"Beer, ale, and other malt beverages at home"
+,,,SEFW02,,Distilled spirits at home
+,,,SEFW03,,Wine at home
+,,SEFX,,,Alcoholic beverages away from home
+,,,SEFX01,,Alcoholic beverages away from home
+,SAH,,,,Housing
+,,SEHA,,,Rent of primary residence
+,,,SEHA01,,Rent of primary residence
+,,SEHB,,,Lodging away from home
+,,,SEHB01,,"Housing at school, excluding board"
+,,,SEHB02,,Other lodging away from home including hotels and motels
+,,SEHC,,,Owners' equivalent rent of residences
+,,,SEHC01,,Owners' equivalent rent of primary residence
+,,,SEHC09,,Unsampled owners' equivalent rent of secondary residences
+,,SEHD,,,Tenants' and household insurance
+,,,SEHD01,,Tenants' and household insurance
+,,SEHE,,,Fuel oil and other fuels
+,,,SEHE01,,Fuel oil
+,,,SEHE02,,"Propane, kerosene, and firewood"
+,,SEHF,,,Gas (piped) and electricity
+,,,SEHF01,,Electricity
+,,,SEHF02,,Utility (piped) gas service
+,,SEHG,,,Water and sewer and trash collection services
+,,,SEHG01,,Water and sewerage maintenance
+,,,SEHG02,,Garbage and trash collection
+,,SEHH,,,Window and floor coverings and other linens
+,,,SEHH01,,Floor coverings 
+,,,SEHH02,,Window coverings
+,,,SEHH03,,Other linens
+,,SEHJ,,,Furniture and bedding
+,,,SEHJ01,,Bedroom furniture
+,,,SEHJ02,,"Living room, kitchen, and dining room furniture"
+,,,SEHJ03,,Other furniture
+,,,SEHJ09,,Unsampled furniture
+,,SEHK,,,Appliances
+,,,SEHK01,,Major appliances
+,,,SEHK02,,Other appliances
+,,,SEHK09,,Unsampled appliances
+,,SEHL,,,Other household equipment and furnishings
+,,,SEHL01,,"Clocks, lamps, and decorator items"
+,,,SEHL02,,Indoor plants and flowers
+,,,SEHL03,,Dishes and flatware
+,,,SEHL04,,Nonelectric cookware and tableware
+,,SEHM,,,"Tools, hardware, outdoor equipment and supplies"
+,,,SEHM01,,"Tools, hardware and supplies"
+,,,SEHM02,,Outdoor equipment and supplies
+,,,SEHM09,,"Unsampled tools, hardware, outdoor equipment and supplies"
+,,SEHN,,,Housekeeping supplies
+,,,SEHN01,,Household cleaning products
+,,,SEHN02,,Household paper products
+,,,SEHN03,,Miscellaneous household products
+,,SEHP,,,Household operations
+,,,SEHP01,,Domestic services
+,,,SEHP02,,Gardening and lawncare services
+,,,SEHP03,,"Moving, storage, freight expense"
+,,,SEHP04,,Repair of household items
+,,,SEHP09,,Unsampled household operations
+,SAA,,,,Apparel
+,,SEAA,,,Men's apparel
+,,,SEAA01,,"Men's suits, sport coats, and outerwear"
+,,,SEAA02,,Men's furnishings
+,,,SEAA03,,Men's shirts and sweaters
+,,,SEAA04,,Men's pants and shorts
+,,,SEAA09,,Unsampled men's apparel
+,,SEAB,,,Boys' apparel
+,,,SEAB01,,Boys' apparel
+,,,SEAB09,,Unsampled boys' apparel
+,,SEAC,,,Women's apparel
+,,,SEAC01,,Women's outerwear
+,,,SEAC02,,Women's dresses
+,,,SEAC03,,Women's suits and separates
+,,,SEAC04,,"Women's underwear, nightwear, sportswear and accessories"
+,,,SEAC09,,Unsampled women's apparel
+,,SEAD,,,Girls' apparel
+,,,SEAD01,,Girls' apparel
+,,,SEAD09,,Unsampled girls' apparel
+,,SEAE,,,Footwear
+,,,SEAE01,,Men's footwear
+,,,SEAE02,,Boys' and girls' footwear
+,,,SEAE03,,Women's footwear
+,,SEAF,,,Infants' and toddlers' apparel
+,,,SEAF01,,Infants' and toddlers' apparel
+,,SEAG,,,Jewelry and watches
+,,,SEAG01,,Watches
+,,,SEAG02,,Jewelry
+,SAT,,,,Transportation
+,,SETA,,,New and used motor vehicles
+,,,SETA01,,New vehicles
+,,,SETA02,,Used cars and trucks
+,,,SETA03,,Leased cars and trucks
+,,,SETA04,,Car and truck rental
+,,,SETA09,,Unsampled new and used motor vehicles
+,,SETB,,,Motor fuel
+,,,SETB01,,Gasoline (all types)
+,,,SETB02,,Other motor fuels
+,,SETC,,,Motor vehicle parts and equipment
+,,,SETC01,,Tires
+,,,SETC02,,Vehicle accessories other than tires
+,,SETD,,,Motor vehicle maintenance and repair
+,,,SETD01,,Motor vehicle body work
+,,,SETD02,,Motor vehicle maintenance and servicing
+,,,SETD03,,Motor vehicle repair
+,,,SETD09,,Unsampled service policies
+,,SETE,,,Motor vehicle insurance
+,,,SETE01,,Motor vehicle insurance
+,,SETF,,,Motor vehicle fees
+,,,SETF01,,State motor vehicle registration and license fees
+,,,SETF03,,Parking and other fees
+,,,SETF09,,Unsampled motor vehicle fees
+,,SETG,,,Public transportation
+,,,SETG01,,Airline fare
+,,,SETG02,,Other intercity transportation
+,,,SETG03,,Intracity transportation
+,,,SETG09,,Unsampled public transportation
+,SAM,,,,Medical care
+,,SEMC,,,Professional services
+,,,SEMC01,,Physicians' services
+,,,SEMC02,,Dental services
+,,,SEMC03,,Eyeglasses and eye care
+,,,SEMC04,,Services by other medical professionals
+,,SEMD,,,Hospital and related services
+,,,SEMD01,,Hospital services
+,,,SEMD02,,Nursing homes and adult day services
+,,,SEMD03,,Care of invalids and elderly at home
+,,SEME,,,Health insurance
+,,,SEME01,,Commercial health insurance - retained earnings
+,,,,SEME011,Commercial health insurance - prescription drugs
+,,,,SEME012,Commercial health insurance - nonprescription medical equipment
+,,,,SEME013,Commercial health insurance - physicians' services
+,,,,SEME014,Commercial health insurance - dental services
+,,,,SEME015,Commercial health insurance - eyecare services
+,,,,SEME016,Commercial health insurance - other services
+,,,,SEME017,Commercial health insurance - hospital services
+,,,,SEME018,Commercial health insurance - nursing homes
+,,,,SEME019,Commercial health insurance - care of invalids and elderly at home
+,,,SEME02,,BCBS - retained earnings
+,,,,SEME021,BCBS - prescription drugs
+,,,,SEME022,BCBS - medical equipment and supplies
+,,,,SEME023,BCBS - physicians' services
+,,,,SEME024,BCBS - dental services
+,,,,SEME025,BCBS - eyecare services
+,,,,SEME026,BCBS - other services
+,,,,SEME027,BCBS - hospital services
+,,,,SEME028,BCBS - nursing homes
+,,,,SEME029,BCBS - care of invalids and elderly at home
+,,,SEME03,,Health maintenance plans - retained earnings
+,,,,SEME031,HMO - prescription drugs
+,,,,SEME032,HMO - nonprescription medical equipment
+,,,,SEME033,HMO - physicians' services
+,,,,SEME034,HMO - dental services
+,,,,SEME035,HMO - eyecare services
+,,,,SEME036,HMO - other services
+,,,,SEME037,HMO - hospital services
+,,,,SEME038,HMO - nursing homes
+,,,,SEME039,HMO - care of invalids and elderly at home
+,,,SEME04,,Medicare and other health insurance - retained earnings
+,,,,SEME041,Other health insurance - prescription drugs
+,,,,SEME042,Other health insurance - nonprescription medical equipment
+,,,,SEME043,Other health insurance - physicians' services
+,,,,SEME044,Other health insurance - dental services
+,,,,SEME045,Other health insurance - eyecare services
+,,,,SEME046,Other health insurance - other services
+,,,,SEME047,Other health insurance - hospital services
+,,,,SEME048,Other health insurance - nursing homes
+,,,,SEME049,Other health insurance - care of invalids and elderly at home
+,,SEMF,,,Medicinal drugs
+,,,SEMF01,,Prescription drugs 
+,,,SEMF02,,Nonprescription drugs
+,,SEMG,,,Medical equipment and supplies
+,,,SEMG01,,Medical equipment and supplies
+,,,SEMG09,,Unsampled rent or repair of medical equipment
+,SAR,,,,Recreation
+,,SERA,,,Video and audio
+,,,SERA01,,Televisions
+,,,SERA02,,Cable and satellite television and radio service
+,,,SERA03,,Other video equipment
+,,,SERA04,,"Video cassettes, discs, and other media including rental"
+,,,SERA05,,Audio equipment
+,,,SERA06,,"Audio discs, tapes and other media"
+,,,SERA09,,Unsampled video and audio
+,,SERB,,,"Pets, pet products and services"
+,,,SERB01,,Pets and pet products
+,,,SERB02,,Pet services including veterinary
+,,SERC,,,Sporting goods
+,,,SERC01,,Sports vehicles including bicycles
+,,,SERC02,,Sports equipment
+,,,SERC09,,Unsampled sporting goods
+,,SERD,,,Photography
+,,,SERD01,,Photographic equipment and supplies
+,,,SERD02,,Photographers and film processing
+,,,SERD09,,Unsampled photography
+,,SERE,,,Other recreational goods
+,,,SERE01,,Toys
+,,,SERE02,,"Sewing machines, fabric and supplies"
+,,,SERE03,,Music instruments and accessories
+,,,SERE09,,Unsampled recreation commodities
+,,SERF,,,Recreation services
+,,,SERF01,,Club dues and fees for participant sports and group exercises
+,,,SERF02,,Admissions
+,,,SERF03,,Fees for lessons or instructions
+,,,SERF09,,Unsampled recreation services
+,,SERG,,,Recreational reading materials
+,,,SERG01,,Newspapers and magazines
+,,,SERG02,,Recreational books
+,,,SERG09,,Unsampled recreational reading materials
+,SAE,,,,Education and communication
+,,SEEA,,,Educational books and supplies
+,,,SEEA01,,Educational books and supplies
+,,,SEEA09,,Unsampled educational books and supplies
+,,SEEB,,,"Tuition, other school fees, and childcare"
+,,,SEEB01,,College tuition and fees
+,,,SEEB02,,Elementary and high school tuition and fees
+,,,SEEB03,,Child care and nursery school
+,,,SEEB04,,Technical and business school tuition and fees
+,,,SEEB09,,"Unsampled tuition, other school fees, and childcare"
+,,SEEC,,,Postage and delivery services
+,,,SEEC01,,Postage
+,,,SEEC02,,Delivery services
+,,SEED,,,Telephone services
+,,,SEED03,,Wireless telephone services
+,,,SEED04,,Land-line telephone services
+,,SEEE,,,"Information technology, hardware and services"
+,,,SEEE01,,Personal computers and peripheral equipment
+,,,SEEE02,,Computer software and accessories
+,,,SEEE03,,Internet services and electronic information providers
+,,,SEEE04,,"Telephone hardware, calculators, and other consumer information items"
+,,,SEEE09,,Unsampled information and information processing
+,SAG,,,,Other goods and services
+,,SEGA,,,Tobacco and smoking products
+,,,SEGA01,,Cigarettes
+,,,SEGA02,,Tobacco products other than cigarettes
+,,,SEGA09,,Unsampled tobacco and smoking products
+,,SEGB,,,Personal care products
+,,,SEGB01,,"Hair, dental, shaving, and miscellaneous personal care products"
+,,,SEGB02,,"Cosmetics, perfume, bath, nail preparations and implements"
+,,,SEGB09,,Unsampled personal care products
+,,SEGC,,,Personal care services
+,,,SEGC01,,Haircuts and other personal care services
+,,SEGD,,,Miscellaneous personal services
+,,,SEGD01,,Legal services
+,,,SEGD02,,Funeral expenses
+,,,SEGD03,,Laundry and dry cleaning services
+,,,SEGD04,,Apparel services other than laundry and dry cleaning
+,,,SEGD05,,Financial services
+,,,SEGD09,,Unsampled items
+,,SEGE,,,Miscellaneous personal goods
+,,,SEGE01,,Miscellaneous personal goods

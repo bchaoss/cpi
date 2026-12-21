@@ -1,15 +1,4 @@
-{{ config(
-  materialized='table',
-  post_hook=[ "
-    COPY (
-      select *
-      from {{ this }}
-      order by 1,2,3
-    )
-    TO '../frontend/public/data/item_structure.json'
-    (FORMAT JSON, ARRAY true)
-  " ]
-) }}
+{{ config(materialized='table') }}
 
 with base AS (
   from {{ ref('stg_item_structure') }}
@@ -52,7 +41,7 @@ hierarchy AS (
     w2 AS (partition by group1, group2 order by row_id),
     w3 AS (partition by group1, group2, group3 order by row_id)
 )
- 
+
 from hierarchy
 select
   category1_code,
