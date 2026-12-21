@@ -27,6 +27,6 @@ The project publishes curated CPI datasets, a DCAT catalog in JSON-LD, and docum
 
 ## Current status
 
-The two generated CSV distributions are committed under `data/`. A GitHub Actions workflow downloads the BLS source files, rebuilds the dbt models, publishes the CSVs, and commits them when the generated data changes. The workflow runs monthly and can also be triggered manually. The public catalog at `metadata/catalog.jsonld` describes both CSV datasets and their distributions using the W3C DCAT vocabulary in JSON-LD. Field-level semantics remain maintained in `dbt/models/schema.yml`.
+The two generated CSV distributions are committed under `data/`. A GitHub Actions workflow downloads the BLS source files, rebuilds the dbt models, publishes the CSVs, and commits them when the generated data changes. The workflow runs monthly and can also be triggered manually. During each run, `scripts/validate-catalog.py` derives the monthly coverage period from the CSV, updates `dcterms:modified` only when a published data file changes, and checks that every local path referenced by the DCAT catalog exists. The public catalog at `metadata/catalog.jsonld` describes both CSV datasets and their distributions using the W3C DCAT vocabulary in JSON-LD. Field-level semantics remain maintained in `dbt/models/schema.yml`.
 
 See [Architecture](docs/architecture.md), [Data contract](docs/data-contract.md), [Agent access](docs/agent-access.md), and the [DCAT catalog](/metadata/catalog.jsonld).
