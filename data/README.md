@@ -17,4 +17,6 @@ The dbt model and column descriptions in `dbt/models/schema.yml` are the source 
 
 Dates use the first day of the CPI reference month in ISO date form. CPI values retain the BLS index scale; they are not rebased to 100 by the published model. Category codes are BLS CPI item codes. Empty CSV fields represent missing values; the current monthly file contains blank Relative Importance values, which must not be interpreted as zero.
 
-The files are committed generated outputs. The repository does not yet automate source downloads or scheduled publication.
+## Updates
+
+The GitHub Actions workflow at `.github/workflows/update-cpi-data.yml` downloads the BLS source files, rebuilds the dbt models, and republishes these CSVs monthly. It also supports manual dispatch. When generated files change, the workflow commits the updated outputs to the repository. The scheduled workflow becomes active after it is merged into the default branch.
