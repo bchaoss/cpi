@@ -52,8 +52,9 @@
       "dcterms:temporal": {
         "@type": "dcterms:PeriodOfTime",
         "dcat:startDate": "2023-01-01",
-        "dcat:endDate": "2026-08-01"
-      }
+        "dcat:endDate": "2026-11-01"
+      },
+      "dcterms:modified": "2026-12-21T14:18:04Z"
     },
     {
       "@id": "https://cpi-price-benchmark.vercel.app/metadata/catalog.jsonld#cpi-categories",
@@ -92,5 +93,6 @@
         }
       ]
     }
-  ]
+  ],
+  "dcterms:modified": "2026-12-21T14:18:04Z"
 }
