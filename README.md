@@ -27,6 +27,6 @@ The project currently publishes curated CPI datasets and documentation. Public c
 
 ## Current status
 
-The repository is being migrated from a chart-oriented application to a static, agent-accessible data product. The two generated CSV distributions are committed under `data/`; public DCAT or Schema.org catalog metadata and automated source downloads or scheduled publication are not yet implemented.
+The repository is being migrated from a chart-oriented application to a static, agent-accessible data product. The two generated CSV distributions are committed under `data/`. A GitHub Actions workflow is configured to download the BLS source files, rebuild the dbt models, publish the CSVs, and commit them when the generated data changes. The workflow runs on a monthly schedule and can also be triggered manually; scheduled automation becomes active after this branch is merged into the default branch. Public DCAT or Schema.org catalog metadata has not yet been published.
 
 See [Architecture](docs/architecture.md), [Data contract](docs/data-contract.md), and [Agent access](docs/agent-access.md).
