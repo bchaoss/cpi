@@ -51,5 +51,10 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: Update CPI data"
+          latest_month=$(awk -F, 'NR > 1 && $1 > max { max = $1 } END { print substr(max, 1, 7) }' data/cpi-monthly.csv)
+          if [ -z "$latest_month" ]; then
+            echo "Could not determine the latest CPI month."
+            exit 1
+          fi
+          git commit -m "chore: Update CPI data ($latest_month)"
           git push
