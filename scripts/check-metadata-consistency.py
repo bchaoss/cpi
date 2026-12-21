@@ -89,7 +89,7 @@ def main():
 
     payload = json.dumps(
         expected_schemaorg, ensure_ascii=False, indent=2
-    ).replace("<", r"\\u003c")
+    ).replace("<", r"\u003c")
     expected_block = (
         f"{START_MARKER}\n"
         '<script id="schema-org-dataset" type="application/ld+json">\n'
