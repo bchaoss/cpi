@@ -1,10 +1,17 @@
 name: Update CPI data
 
 on:
+  schedule:
+    # Run monthly after the usual BLS CPI release window (15:00 UTC on the 15th).
+    - cron: '0 15 15 * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-cpi-data
+  cancel-in-progress: false
 
 jobs:
   update:
