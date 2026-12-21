@@ -48,6 +48,9 @@ jobs:
       - name: Generate Schema.org JSON-LD
         run: python scripts/dcat_to_schemaorg.py
 
+      - name: Check metadata consistency
+        run: python scripts/check-metadata-consistency.py
+
       - name: Commit updated data, catalog, and data page
         run: |
           git add data/cpi-monthly.csv data/cpi-categories.csv metadata/catalog.jsonld pages/data.html
