@@ -21,7 +21,7 @@ The following generated CSV files are committed and available as static download
 - [/data/cpi-monthly.csv](/data/cpi-monthly.csv): 10,464 monthly CPI observations by category, joined to BLS Relative Importance; current coverage is 2023-01 through 2026-08.
 - [/data/cpi-categories.csv](/data/cpi-categories.csv): 290 CPI category records with hierarchy codes and names.
 
-The DCAT catalog at [/metadata/catalog.jsonld](/metadata/catalog.jsonld) describes both datasets and their downloadable CSV distributions. The monthly file has one row per `month_date` and `category_code`. The category file has one row per `category_code`. Field definitions are maintained in [dbt/models/schema.yml](/dbt/models/schema.yml) and summarized in [the public data contract](/docs/data-contract.md). Empty CSV fields represent missing values; in particular, blank Relative Importance values must not be interpreted as zero.
+The DCAT catalog at [/metadata/catalog.jsonld](/metadata/catalog.jsonld) describes both datasets and their downloadable CSV distributions. It records the monthly dataset's temporal coverage and the last data-file update; the coverage and modification timestamps are refreshed by the data workflow. The monthly file has one row per `month_date` and `category_code`. The category file has one row per `category_code`. Field definitions are maintained in [dbt/models/schema.yml](/dbt/models/schema.yml) and summarized in [the public data contract](/docs/data-contract.md). Empty CSV fields represent missing values; in particular, blank Relative Importance values must not be interpreted as zero.
 
 ## Important interpretation
 
